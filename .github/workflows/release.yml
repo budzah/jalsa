@@ -91,7 +91,7 @@ jobs:
           ./build.sh --rfm1
           cp app/build/rfm1/"$pkg"-dev+*.rfm1 "build/release-assets/$pkg.rfm1"
         fi
-        # the firmware described for hubs (base/docs/FIRMWARE-JSON.md), from the build with Bluetooth
+        # the firmware described for hubs (base/docs/FIRMWARE-JSON.md)
         cp app/build/firmware.json build/release-assets/
       test: |
         set -euo pipefail

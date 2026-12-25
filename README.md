@@ -14,8 +14,9 @@ to start. The keys are already in an Arabic scale, and if you choose another, th
 
 ![The JALSA home screen: a dhow at sunset, with the Khaleeji rhythm selected](docs/img/home.png)
 
-**Version 0.9 beta.** This version has been tested on a real FM-1. The first download is on its way, and it will appear under
-[Releases](https://github.com/budzah/jalsa/releases). Until then, you can [build it yourself](#build-and-test).
+**Version 0.9 beta.** This version has been tested on a real FM-1. You can download it from
+[Releases](https://github.com/budzah/jalsa/releases): the file for the FM-1 ends in `.fwsc`. Please read
+[Before you install](#before-you-install) first.
 
 ## Your first five minutes
 
@@ -84,6 +85,14 @@ back to other firmware later, your JALSA saves may be lost in the same way.
 While JALSA is in beta, a new version may change how setups are stored. So far, each one has brought the older setups along.
 
 You may hear a short tick if you save while the band is playing.
+
+The easiest way to install JALSA will be the [Firmware Hub](https://thefirmwarehub.com), once it is listed there. Until then, there is a
+command-line installer. Connect the FM-1 with a USB cable, then run this in the folder you [cloned](#build-and-test):
+
+    pip install mido python-rtmidi
+    python3 base/tools/fm1_install.py PATH/TO/jalsa-0.9-beta.fwsc
+
+Don't unplug the FM-1 while it is writing. To go back to M-VAVE's own firmware, use "Back to official V15" on the Firmware Hub.
 
 <details>
 <summary>Technical details</summary>
