@@ -55,6 +55,9 @@ def main(emu, out):
     cut('    <label><input type="radio" name="speak" value="voice">', "</label>\n", "")
     put("The built-in voice could not start in this browser. Choose System screen reader.", "")
     put('"../words/${file}`' if '"../words/${file}`' in page else "`../words/${file}`", "`words/${file}`")
+    # a phone starts sound only inside the tap itself, and the page asks for it after loading: asked for at once as well
+    put('const ac = new AudioContext({ sampleRate: 44100, latencyHint: "interactive" });',
+        'const ac = new AudioContext({ sampleRate: 44100, latencyHint: "interactive" });\n    ac.resume().catch(() => {});')
     put("</main>", part["WORDS"] + "</main>\n" + part["FOOT"].replace("VERSION_HERE", version))
     put("</script>\n</body>", '</script>\n<script src="play.js"></script>\n</body>')
 

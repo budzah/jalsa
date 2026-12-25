@@ -32,6 +32,12 @@ h1 span { font: 700 .86em/1 Ruqaa, serif; color: var(--ground); }
 .letter { fill: #1a1814; font: 600 17px "Barlow Semi Condensed", sans-serif; opacity: .62; pointer-events: none; }
 .letters-off .letter { display: none; }
 .touch .letter, .touch .only-mouse, .touch .keys, body:not(.touch) .only-touch { display: none !important; }
+/* a key or a button under a finger, a letter or a MIDI keyboard */
+.device .ctl.held .keyface, .device .ctl.played .keyface, .device .ctl.held .btnface { fill: var(--red); stroke: #ffd9cf; stroke-width: 4; opacity: 1; }
+.device .ctl.held .letter, .device .ctl.played .letter { fill: #fff; opacity: 1; }
+.device .ctl.held text.btn { fill: #fff; }
+@keyframes letgo { from { fill: #e4472b; } }
+.device .ctl.gone .keyface, .device .ctl.gone .btnface { animation: letgo .26s ease-out; }
 /* the control a card is showing */
 @keyframes here { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .25; } }
 .show .btnface, .show .knobface { stroke: var(--amber); stroke-width: 7; animation: here .45s linear 4; }
@@ -83,4 +89,4 @@ footer { max-width: 1080px; margin: 26px auto 0; padding: 14px 20px 0; color: va
   .top { padding: 16px 14px 22px; }
   .cards { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .show .btnface, .show .knobface { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .show .btnface, .show .knobface, .device .ctl.gone .keyface, .device .ctl.gone .btnface { animation: none; } }

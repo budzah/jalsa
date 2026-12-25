@@ -95,6 +95,51 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     holdDown("k" + e.code, m.key !== undefined ? "key" : "btn", m.key !== undefined ? m.key : m.btn);
   });
 
+  // Sound on a phone. An iPhone in silent mode mutes a page's sound unless the page says it is a player of music (Safari 16.4
+  // and later: navigator.audioSession); on an older one a silent <audio> that plays does the same. And a call, a lock or another
+  // app can stop the sound: the next touch starts it again
+  const session = navigator.audioSession, iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  let hush = null;
+  function sound() {
+    try { if (session && session.type !== "playback") session.type = "playback"; } catch { /* not there: as before */ }
+    if (iPhone && !session) {
+      if (!hush) {                                         // a tenth of a second of silence, 8 bits, 8 kHz
+        const n = 800, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer);
+        [[0, 0x52494646], [8, 0x57415645], [12, 0x666d7420], [36, 0x64617461]].forEach(([at, s]) => v.setUint32(at, s));
+        [[4, 36 + n], [16, 16], [24, 8000], [28, 8000], [40, n]].forEach(([at, x]) => v.setUint32(at, x, true));
+        [[20, 1], [22, 1], [32, 1], [34, 8]].forEach(([at, x]) => v.setUint16(at, x, true));
+        hush = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" })));
+        hush.loop = true;
+      }
+      if (hush.paused) hush.play().catch(() => {});
+    }
+    if (gain && gain.context.state !== "running") gain.context.resume().catch(() => {});
+  }
+  sound();
+  for (const type of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) document.addEventListener(type, sound, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (hush) hush.pause(); } else sound(); });
+
+  // a key or a button that is let go fades, so that a quick tap is seen too
+  const fade = new MutationObserver((all) => {
+    for (const { target: g, oldValue } of all) {
+      const was = /\b(held|played)\b/.test(oldValue || ""), is = g.classList.contains("held") || g.classList.contains("played");
+      if (was && !is) { g.classList.add("gone"); setTimeout(() => g.classList.remove("gone"), 260); }
+    }
+  });
+  for (const c of [...Object.values(buttons), ...keys]) fade.observe(c.g, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+
+  // the notes of a MIDI keyboard on the panel's keys, F3 to G5; a note beyond them on the same note an octave nearer
+  const LOW = 53, sounding = new Map();
+  function midiKey(d) {
+    const kind = d[0] & 0xf0, id = d[0] & 0x0f | d[1] << 4;
+    if (kind === 0xb0 && (d[1] === 120 || d[1] === 123)) sounding.clear();
+    else if (kind === 0x90 && d[2]) { let n = d[1]; while (n < LOW) n += 12; while (n >= LOW + keys.length) n -= 12; sounding.set(id, n - LOW); }
+    else if (kind === 0x80 || kind === 0x90) sounding.delete(id);
+    else return;
+    const on = new Set(sounding.values());
+    keys.forEach((k, i) => k.g.classList.toggle("played", on.has(i)));
+  }
+
   // the computer keys, written on the keys they play
   const put = (i, s) => { const r = keys[i].g.querySelector("rect"), t = panel.text(keys[i].g, +r.getAttribute("x") + r.getAttribute("width") / 2,
     +r.getAttribute("y") + +r.getAttribute("height") - 14, s, 17); t.setAttribute("class", "letter"); t.removeAttribute("fill"); };
@@ -111,14 +156,16 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
   document.querySelector(noMidi ? ".has-midi" : ".no-midi").remove();
   const say = (s) => { midiSays.textContent = s; };
   let box = null, chosen = false, heard = null;
-  if (noMidi) { midi.hidden = true; say("This browser can't use MIDI. Open this page in Chrome, Edge or Firefox on a computer."); }
+  if (noMidi) { midi.hidden = true; if (!document.body.classList.contains("touch")) say("This browser can't use MIDI. Open this page in Chrome, Edge or Firefox on a computer."); }
   async function lampFor(name) {                           // the page's own ear on the same keyboard, for the lamp
     const access = await navigator.requestMIDIAccess({ sysex: true }).catch(() => null);
     const port = access && [...access.inputs.values()].find((x) => x.name === name);
     if (heard) heard.onmidimessage = null;
+    midiKey([0xb0, 123, 0]);
     heard = port || null;
     if (port) port.onmidimessage = (e) => {
       if (e.data[0] >= 0xf8) return;                       // (a clock is no key)
+      midiKey(e.data);
       lamp.classList.add("on"); clearTimeout(lamp.timer); lamp.timer = setTimeout(() => lamp.classList.remove("on"), 140);
     };
   }
@@ -162,6 +209,10 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     if (controls.inert) return;
     for (const b of cards) b.disabled = false;
     now.textContent = "It's on. Press “Start the band”, then play the keys.";
+    const state = () => { if (gain.context.state === "running") { if (stopped) now.textContent = "The sound is back."; stopped = false; } else { stopped = true; now.textContent = "The sound has stopped. Tap anywhere to start it again."; } };
+    let stopped = false;
+    gain.context.addEventListener("statechange", state);
+    setTimeout(() => { if (gain.context.state !== "running") state(); }, 800);
     knobs.SELECT.hit.focus({ preventScroll: true });
   }).observe(controls, { attributes: true, attributeFilter: ["inert"] });
 }
