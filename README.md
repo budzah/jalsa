@@ -9,7 +9,7 @@ claps and bass, with you on the melody.
 Choose a rhythm, press PLAY and join in on the oud, the qanun or one of six other instruments. You don't need to know the music
 to start. The keys are already in an Arabic scale, and if you choose another, the band follows you.
 
-**[Cheat sheet (PDF)](docs/CHEATSHEET.pdf)** · [Every control](docs/CONTROLS.md) · [How it writes songs](docs/SONG.md) ·
+**[Play it in your browser](https://budzah.github.io/jalsa/)** · [Cheat sheet (PDF)](docs/CHEATSHEET.pdf) · [Every control](docs/CONTROLS.md) · [How it writes songs](docs/SONG.md) ·
 [How the sounds were made](docs/SOUND.md) · [What's new](docs/CHANGELOG.md) · [Report a problem](https://github.com/budzah/jalsa/issues)
 
 ![The JALSA home screen: a dhow at sunset, with the Khaleeji rhythm selected](docs/img/home.png)
@@ -119,8 +119,7 @@ data, build the simulator and run every check. Each line should say `ok`.
     ./build.sh                                      # the FM-1 package (needs JieLi's toolchain)
 
 GitHub also [builds everything](https://github.com/budzah/jalsa/actions) after each change: the tests, the FM-1 package and the
-browser emulator. To try the emulator, sign in to GitHub, open the latest run, download `emulator`, unzip it and run
-`python3 serve.py` in its `emu` folder.
+[page that plays JALSA in the browser](https://budzah.github.io/jalsa/).
 
 ## Find your way around
 
@@ -133,6 +132,7 @@ browser emulator. To try the emulator, sign in to GitHub, open the latest run, d
 | [`assets/`](assets/) | The music and the words: scales, rhythms, instruments, songs, drum recordings and lettering |
 | [`tools/`](tools/) | The scripts that turn `assets/` into data, check the result and package it |
 | [`docs/`](docs/) | The guides |
+| [`site/`](site/) | The page that plays JALSA in the browser |
 | `base/` | The platform JALSA runs on, pinned to one version |
 
 You can change a lot without writing code. The scales are in [`assets/maqamat.toml`](assets/maqamat.toml), the songs in

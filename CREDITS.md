@@ -8,6 +8,9 @@ JALSA is made by Budzah. Everything in it that comes from someone else is listed
 | Chip and board support, the update loader (`base/bsp/`) | [felucca-bsp](https://github.com/hugelton/felucca-bsp), from Felucca by Leo Kuroshita (Hügelton Instruments), at `033f827` | MPL-2.0, with two Apache-2.0 files from JieLi (`base/bsp/LICENSING.md`) |
 | `assets/fonts/ArefRuqaa-Bold.ttf`, version 1.008 | [Aref Ruqaa](https://github.com/alif-type/aref-ruqaa) by Abdullah Aref and Khaled Hosny, at `fa889cb` | SIL Open Font License 1.1 (`assets/fonts/OFL-ArefRuqaa.txt`) |
 | `assets/fonts/Lalezar-Regular.ttf`, version 1.004 | [Lalezar](https://github.com/BornaIz/Lalezar) by Borna Izadpanah, at `238701c` | SIL Open Font License 1.1 (`assets/fonts/OFL-Lalezar.txt`) |
+| The page that plays JALSA in the browser: the FM-1 drawn on it, its controls and its sound (`base/web/emu/`), with JALSA's own look, cards and words (`site/`) | fm1-base, as above | MPL-2.0 |
+| On that page, the screen put in words for a screen reader (`words.js`) | [fm1-reader](https://github.com/charlesvestal/fm1-reader) by Charles Vestal | MIT (`site/LICENSE-fm1-reader.txt`) |
+| On that page, the Barlow typeface (`base/web/fonts/`) | The Barlow Project Authors | SIL Open Font License 1.1 |
 | `.github/workflows/release.yml` | fm1-base's template workflow, with JALSA's names; it calls the Firmware Hub's shared builder, [zvenson/fm1-build](https://github.com/zvenson/fm1-build) | MPL-2.0 |
 
 The firmware contains no font. It contains pictures of words, drawn from these two typefaces when it is built.

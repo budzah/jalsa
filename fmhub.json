@@ -3,11 +3,11 @@
   "displayname": "JALSA",
   "author": "Budzah",
   "kinds": [
-    "groove",
-    "synth"
+    "groove"
   ],
   "sounds": "CC0: Versilian Community Sample Library and VSCO 2 Community Edition (drums, hand claps, jingles)",
   "image": "docs/card.png",
   "color": "#E4472B",
+  "play": "https://budzah.github.io/jalsa/",
   "cheat": "https://github.com/budzah/jalsa/blob/main/docs/CHEATSHEET.pdf"
 }

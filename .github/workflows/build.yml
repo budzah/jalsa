@@ -165,6 +165,7 @@ jobs:
           cp -R app/build/emu out/emu
           cp tools/emu_serve.py out/emu/serve.py      # python3 serve.py opens it, on a port that is free
           du -sh out/emu | tee -a out/emulator.txt
+          base/.venv/bin/python tools/make_play_page.py out/emu out/play | tee -a out/emulator.txt
 
       - name: Say why it failed
         if: failure()
@@ -180,3 +181,28 @@ jobs:
           path: |
             out/emulator.txt
             out/emu
+            out/play
+
+      # The page people play it on, https://budzah.github.io/jalsa/: only from main of a public repository
+      # with GitHub Pages on (Settings, Pages, Source: GitHub Actions). The first time, run this workflow by hand
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf   # v5.0.1
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private && (github.event.repository.has_pages || github.event_name == 'workflow_dispatch')
+        with:
+          path: out/play
+
+
+  page:
+    name: The page that plays it
+    needs: [tests, emulator]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private && (github.event.repository.has_pages || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346   # v5.0.1

@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: MPL-2.0
+   Copyright (C) 2026 Budzah
+   JALSA's look for the page that plays it in the browser (tools/make_play_page.py puts it after the page's own style). */
+@font-face { font-family: Lalezar; src: url(fonts/Lalezar-Regular.ttf); font-display: swap; }
+@font-face { font-family: Ruqaa; src: url(fonts/ArefRuqaa-Bold.ttf); font-display: swap; }
+:root, :root:not([data-theme="light"]) { --ground: #efe9dd; --ink: #1a1814; --muted: #5d5546; --rule: #cfc6b3; --accent: #b8331a; --teal: #5a2d82;
+  --card: #f7f2e8; --bad: #a3271b; --focus: #5a2d82; --red: #e4472b; --amber: #f0b323; --purple: #5a2d82; color-scheme: light; }
+* { box-sizing: border-box; }
+body { padding: 0 0 40px; }
+main { max-width: 1080px; padding: 0 20px; }
+a { text-underline-offset: .15em; }
+
+/* the top: a cassette's inlay card */
+body > header { max-width: none; display: block; margin: 0 0 20px; background: var(--ink); color: var(--ground);
+  border-bottom: 18px solid var(--red); box-shadow: inset 0 -6px 0 var(--amber), 0 6px 0 var(--purple); }
+.top { max-width: 1080px; margin: 0 auto; padding: 12px 20px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+h1 { font: 400 clamp(2.6rem, 6vw, 3.8rem)/1 Lalezar, sans-serif; color: var(--red); display: flex; align-items: baseline; gap: .35em; }
+h1 span { font: 700 .86em/1 Ruqaa, serif; color: var(--ground); }
+.top p { flex: 1 1 18rem; color: var(--ground); font-size: 1.12rem; margin: 0; max-width: 34rem; }
+.top nav { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.top nav a { color: var(--amber); padding: 6px 0; }
+
+/* the FM-1 */
+.devicebox { overflow: visible; }
+.device { min-width: 0; width: clamp(min(100%, 640px), calc((100dvh - 360px) * 1.5625), 100%); margin: 0 auto; }   /* the FM-1 and its cards on one screen */
+.touch .device { width: min(100%, calc((100dvh - 12px) * 1.5625)); }
+.start { background: rgba(20, 18, 14, .62); }
+.start button { font: 400 1.7rem/1 Lalezar, sans-serif; letter-spacing: 0; padding: .62em 1.5em .5em; border-radius: 10px; background: var(--red); color: #fff;
+  box-shadow: 0 6px 0 #8f2410; }
+.start button:active { transform: translateY(4px); box-shadow: 0 2px 0 #8f2410; }
+.start button:disabled { opacity: 1; }
+.letter { fill: #1a1814; font: 600 17px "Barlow Semi Condensed", sans-serif; opacity: .62; pointer-events: none; }
+.letters-off .letter { display: none; }
+.touch .letter, .touch .only-mouse, .touch .keys, body:not(.touch) .only-touch { display: none !important; }
+/* the control a card is showing */
+@keyframes here { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .25; } }
+.show .btnface, .show .knobface { stroke: var(--amber); stroke-width: 7; animation: here .45s linear 4; }
+
+/* the cards: a tape deck's keys */
+.deck { margin: 14px 0 0; }
+.deck h2, .words h2 { font: 400 1.6rem/1.1 Lalezar, sans-serif; margin: 0 0 2px; }
+.deck > p { margin: 0 0 12px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 10px; }
+.cards button { font: inherit; text-align: left; color: var(--ground); background: var(--ink); border: 0; border-radius: 8px; padding: 10px 13px 8px; min-height: 66px;
+  box-shadow: 0 6px 0 #55493a; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.cards button b { font: 400 1.22rem/1.05 Lalezar, sans-serif; }
+.cards button > span { font-size: .84rem; line-height: 1.2; color: var(--amber); }
+.cards button:hover { background: #2d2820; }
+.cards button:active, .cards button.down { transform: translateY(4px); box-shadow: 0 2px 0 #55493a; }
+.cards button.first { background: var(--red); box-shadow: 0 6px 0 #8f2410; }
+.cards button.first > span { color: #fff; }
+.cards button.first:hover { background: #cf3a20; }
+.cards button:disabled { opacity: .45; cursor: default; }
+#now { min-height: 1.5em; margin: 16px 0 0; font-size: 1.05rem; }
+
+.bar { margin-top: 14px; }
+.bar .cpu, #session { display: none; }
+.bar button { min-height: 44px; padding: .3em 1em; }
+.keys { min-height: 44px; }
+.turn { text-align: center; }
+
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 22px 34px; margin: 34px 0 0; padding: 24px 0 0; border-top: 3px solid var(--ink); }
+.words p, .words ul { margin: 0 0 .7em; max-width: 58ch; }
+.words ul { padding-left: 1.1em; }
+.words li { margin: 0 0 .3em; }
+.speak { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 14px 0 0; margin-top: 26px; }
+.speak summary h2 { font: 600 1rem "Barlow", sans-serif; }
+footer { max-width: 1080px; margin: 26px auto 0; padding: 14px 20px 0; color: var(--muted); font-size: .92rem; }
+@media (max-width: 700px) {
+  main { padding: 0 12px; }
+  .top { padding: 16px 14px 22px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .show .btnface, .show .knobface { animation: none; } }
