@@ -10,6 +10,7 @@ header, cards, words and look (site/), and beside it what it loads. The panel, t
 Left out: the base's built-in speaking voice (another program, under the GPL). The screen is still read out by the
 computer's own screen reader. Every place where the base's page is changed must be there once, or this stops.
 """
+import hashlib
 import pathlib
 import re
 import shutil
@@ -56,6 +57,13 @@ def main(emu, out):
     put('"../words/${file}`' if '"../words/${file}`' in page else "`../words/${file}`", "`words/${file}`")
     put("</main>", part["WORDS"] + "</main>\n" + part["FOOT"].replace("VERSION_HERE", version))
     put("</script>\n</body>", '</script>\n<script src="play.js"></script>\n</body>')
+
+    for name in ("play.css", "play.js"):                   # a browser keeps files for ten minutes: a changed one has a new address
+        mark = hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:8]
+        put(f'"{name}"', f'"{name}?{mark}"')
+    mark = hashlib.sha256(b"".join((emu / n).read_bytes() for n in ("app.wasm", "app.js", "app_worklet.js", "worklet.js"))).hexdigest()[:8]
+    for name in ('"app.wasm"', '"app_worklet.js"', '"worklet.js"', '"./app.js"'):
+        put(name, name[:-1] + "?" + mark + '"')
 
     if out.exists():
         shutil.rmtree(out)

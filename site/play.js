@@ -104,31 +104,58 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
   shortcuts.addEventListener("change", letters);
   letters();
 
-  // MIDI: the base's own part (base/web/emu/parts/midi.js) puts its button and its two lists into the bar when the FM-1 is
-  // switched on. Here it gets a plainer name and the first place, and a keyboard that is there is chosen by itself
-  const noMidi = !navigator.requestMIDIAccess;
+  // MIDI: the base's own part (base/web/emu/parts/midi.js) puts a button and two lists into the bar once the FM-1 is on. The
+  // page's own button is there from the start, switches JALSA on if it is off, asks the browser, and says in words what came of
+  // it. A keyboard that is there is chosen by itself, and a lamp lights with every message that comes in
+  const noMidi = !navigator.requestMIDIAccess, midi = document.getElementById("midi"), midiSays = document.getElementById("midi-says"), lamp = document.getElementById("midi-lamp");
   document.querySelector(noMidi ? ".has-midi" : ".no-midi").remove();
-  function midiBox(box) {
-    if (noMidi) { box.remove(); return; }
-    const [ask, pick] = box.children, [input] = pick.querySelectorAll("select");
-    ask.textContent = "Connect a MIDI keyboard";
-    document.querySelector(".bar").prepend(box);
-    const said = (s) => { now.textContent = s; };
-    function look() {
-      if (pick.hidden) return;
-      const ports = [...input.options].map((o) => o.value).filter(Boolean);
-      const real = ports.filter((n) => !/through|virtual|iac/i.test(n));
-      if (!input.value && !chosen && real.length) { input.value = real[0]; input.dispatchEvent(new Event("change")); }
-      const s = input.value ? `${input.value} is connected. Play it.` : ports.length ? "Choose your keyboard under MIDI in." : "No MIDI keyboard found. Plug one in, and it will appear here.";
-      if (s !== last) { last = s; said(s); }
-    }
-    let chosen = false, last = "";
+  const say = (s) => { midiSays.textContent = s; };
+  let box = null, chosen = false, heard = null;
+  if (noMidi) { midi.hidden = true; say("This browser can't use MIDI. Open this page in Chrome, Edge or Firefox on a computer."); }
+  async function lampFor(name) {                           // the page's own ear on the same keyboard, for the lamp
+    const access = await navigator.requestMIDIAccess({ sysex: true }).catch(() => null);
+    const port = access && [...access.inputs.values()].find((x) => x.name === name);
+    if (heard) heard.onmidimessage = null;
+    heard = port || null;
+    if (port) port.onmidimessage = (e) => {
+      if (e.data[0] >= 0xf8) return;                       // (a clock is no key)
+      lamp.classList.add("on"); clearTimeout(lamp.timer); lamp.timer = setTimeout(() => lamp.classList.remove("on"), 140);
+    };
+  }
+  let last = null;
+  function look() {
+    const pick = box.children[1], input = pick.querySelector("select");
+    if (pick.hidden) return;
+    midi.hidden = true;
+    const ports = [...input.options].map((o) => o.value).filter(Boolean), real = ports.filter((n) => !/through|virtual|iac/i.test(n));
+    if (!input.value && !chosen && real.length) { input.value = real[0]; input.dispatchEvent(new Event("change")); return; }
+    lamp.hidden = !input.value;
+    if (input.value !== last) { last = input.value; lampFor(last); }
+    say(input.value ? `${input.value} is connected. The lamp lights when you play it.` : ports.length ? "Choose your keyboard under MIDI in."
+      : "No MIDI keyboard found. Plug one in, and it will appear here.");
+  }
+  function midiBox() {
+    box.children[0].classList.add("sr");                   // the part's own button: worked by the page's
+    box.children[0].tabIndex = -1;
+    midi.after(box);
+    const input = box.querySelector("select");
     input.addEventListener("change", (e) => { if (e.isTrusted) chosen = true; look(); });
-    new MutationObserver(look).observe(pick, { attributes: true, childList: true, subtree: true });
+    new MutationObserver(look).observe(box.children[1], { attributes: true, childList: true, subtree: true });
     look();
   }
-  new MutationObserver((_, o) => { const box = document.querySelector(".bar .midi"); if (box) { o.disconnect(); midiBox(box); } })
+  new MutationObserver((_, o) => { box = document.querySelector(".bar .midi"); if (box) { o.disconnect(); if (noMidi) box.remove(); else midiBox(); } })
     .observe(document.querySelector(".bar"), { childList: true });
+  midi.addEventListener("click", async () => {
+    midi.disabled = true;
+    say("Your browser is asking whether this page may use MIDI. Press Allow.");
+    try {
+      // asked first, while the click counts as one; the part then gets the same answer without asking again
+      const refused = await navigator.requestMIDIAccess({ sysex: true }).then(() => null, (e) => e);
+      if (refused) { say("MIDI is blocked for this page. In Chrome, Edge or Firefox, press the icon beside the address, allow MIDI, and reload. Browsers inside other apps often can't use MIDI at all."); return; }
+      if (controls.inert) await switchOn();
+      if (await until(() => box, 3000)) box.children[0].click();
+    } finally { midi.disabled = false; }
+  });
 
   // the cards wait for the switch
   new MutationObserver(() => {

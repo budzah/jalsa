@@ -39,7 +39,9 @@ h1 span { font: 700 .86em/1 Ruqaa, serif; color: var(--ground); }
 /* the cards: a tape deck's keys */
 .deck { margin: 14px 0 0; }
 .deck h2, .words h2 { font: 400 1.6rem/1.1 Lalezar, sans-serif; margin: 0 0 2px; }
-.deck > p { margin: 0 0 12px; color: var(--muted); }
+.deckhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; margin: 0 0 14px; }
+.deckhead > div:first-child { flex: 1 1 24rem; }
+.deckhead p { margin: 0; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 10px; }
 .cards button { font: inherit; text-align: left; color: var(--ground); background: var(--ink); border: 0; border-radius: 8px; padding: 10px 13px 8px; min-height: 66px;
   box-shadow: 0 6px 0 #55493a; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
@@ -51,15 +53,20 @@ h1 span { font: 700 .86em/1 Ruqaa, serif; color: var(--ground); }
 .cards button.first > span { color: #fff; }
 .cards button.first:hover { background: #cf3a20; }
 .cards button:disabled { opacity: .45; cursor: default; }
-#now { min-height: 1.5em; margin: 16px 0 0; font-size: 1.05rem; }
+#now { min-height: 1.5em; margin: 14px 0 0; font-size: 1.05rem; }
 
 .bar { margin-top: 14px; }
 .bar .cpu, #session { display: none; }
 .bar button { min-height: 44px; padding: .3em 1em; }
 .keys { min-height: 44px; }
+.midirow { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; flex: 0 1 auto; max-width: 34rem; }
+#midi { font: 400 1.12rem/1 Lalezar, sans-serif; color: #fff; background: var(--purple); border: 0; border-radius: 8px; min-height: 48px; padding: .3em 1.1em .1em; cursor: pointer; box-shadow: 0 5px 0 #35194e; }
+#midi:active { transform: translateY(3px); box-shadow: 0 2px 0 #35194e; }
+#midi[hidden], #midi-lamp[hidden] { display: none; }
+#midi-lamp { width: 16px; height: 16px; border-radius: 50%; background: #3a2a24; border: 2px solid var(--ink); }
+#midi-lamp.on { background: var(--red); box-shadow: 0 0 0 4px rgba(228, 71, 43, .3); }
 .midi { display: inline-flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
 .midi [hidden] { display: none !important; }
-.midi > button { background: var(--purple); color: #fff; border-color: var(--purple); }
 .midi select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 8px; min-height: 44px; padding: 0 .5em; max-width: 15rem; }
 .touch .midi .keys { display: inline-flex !important; }
 .turn { text-align: center; }
