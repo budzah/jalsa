@@ -9,5 +9,6 @@
   "image": "docs/card.png",
   "color": "#E4472B",
   "play": "https://budzah.github.io/jalsa/",
-  "cheat": "https://github.com/budzah/jalsa/blob/main/docs/CHEATSHEET.pdf"
+  "cheat": "https://github.com/budzah/jalsa/blob/main/docs/CHEATSHEET.pdf",
+  "verify": "hub-8e967813"
 }
