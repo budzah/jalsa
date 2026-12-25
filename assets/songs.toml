@@ -1,0 +1,162 @@
+# What the song is made of. One table a maqam: where its phrases begin, where they rest, and the way home.
+#
+# A phrase is written as the notes it passes through, in degrees of the maqam: 1 is the tonic, 8 its octave, 1- to 7- lie
+# under the tonic (7- is the note just below it). Between two of them the melody goes by step, on the places the rhythm
+# gives it (`song_*` in assets/rhythms/). So the maqam says which notes, the rhythm says when.
+#
+#   rest     the ghammaz: where a phrase that asks comes to rest
+#   open     the chorus asks: ends on `rest`
+#   wait     ... and is not answered yet: ends on 2, a step from home, and the lazima carries it back to the question
+#   answer   ... asked again, and is answered: ends on 1
+#   verse    the verse climbs, around `rest` and above it
+#   back     ... and comes back to `rest`
+#   theme    the interlude (al-lazima), and the way in: ends on `rest`
+#   close    ... its second half: ends on 1
+#   visit    another maqam on the same tonic, that the last verse goes to before the chorus brings it home
+#   ending   the last phrase, everybody: ends on 1, by the note below it
+#
+# status "draft": the rules come from books and papers (docs/SONG.md); the phrases themselves are JALSA's own, and quote no melody.
+
+[bayati]
+status = "draft"
+rest = 4
+open = ["1 3 4 3 4", "4 5 4 3 4", "1 7- 1 3 4", "1 4 5 3 4"]
+wait = ["4 3 4 3 2", "1 3 4 3 2"]
+answer = ["4 5 3 2 1", "3 4 2 7- 1", "4 3 2 1"]
+verse = ["4 6 5 7 8", "4 5 7 6 5"]
+back = ["8 7 6 5 4", "6 7 6 5 4"]
+theme = ["1 2 3 4 5 4", "4 3 4 6 5 4"]
+close = ["5 4 3 2 1", "4 5 4 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Hijaz on its fourth", semitones = [0, 2, 3, 5, 6, 9, 10], lowered = [2] }      # Abu Shumays: Bayati goes to Hijaz on the fourth, up to the octave, and back
+
+[rast]
+status = "draft"
+rest = 5
+open = ["1 3 2 3 5", "3 2 1 3 5", "1 7- 1 3 5", "1 5 6 4 5"]
+wait = ["5 4 3 4 2", "1 3 5 3 2"]
+answer = ["5 4 3 2 1", "3 4 2 7- 1", "5 3 4 2 1"]
+verse = ["5 6 7 8", "5 6 8 9 8"]
+back = ["8 7 6 5", "9 8 7 6 5"]
+theme = ["1 5- 1 3 5", "5 4 3 4 5"]
+close = ["5 6 5 3 1", "3 4 3 2 1"]
+ending = ["5 4 3 2 7- 1"]
+visit = { name = "Hijaz on its fifth", semitones = [0, 2, 4, 5, 7, 8, 11], lowered = [4] }      # Abu Shumays: Hijaz on the fifth is a common way of Rast
+
+[hijaz]
+status = "draft"
+rest = 4
+open = ["4 3 2 3 4", "1 2 3 5 4", "1 3 4 5 4", "1 4 5 3 4"]
+wait = ["4 3 4 3 2", "1 3 4 3 2"]
+answer = ["4 3 2 1", "3 4 3 2 1", "5 4 3 2 1"]
+verse = ["4 5 6 5 8", "4 5 7 6 5"]
+back = ["8 7 6 5 4", "6 5 6 5 4"]
+theme = ["1 2 3 4 5 4", "4 5 6 5 4"]
+close = ["5 4 3 2 1", "3 2 3 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Rast on its fourth", semitones = [0, 1, 4, 5, 7, 9, 10], lowered = [9] }      # Abu Shumays, Researchcatalogue 1053899: Hijaz has Nahawand or Rast above it
+
+[kurd]
+status = "draft"
+rest = 4
+open = ["1 2 3 4", "4 5 4 3 4", "1 3 2 3 4", "1 4 5 3 4"]
+wait = ["4 3 4 3 2", "1 3 4 3 2"]
+answer = ["4 3 2 1", "3 4 3 2 1", "5 4 3 2 1"]
+verse = ["4 6 5 7 8", "4 5 6 7 6"]
+back = ["8 7 6 5 4", "6 5 4 5 4"]
+theme = ["1 7- 1 3 4", "4 5 6 5 4"]
+close = ["5 4 3 2 1", "4 3 2 3 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Hijaz on its fourth", semitones = [0, 1, 3, 5, 6, 9, 10], lowered = [] }      # ours, after Bayati's
+
+[nahawand]
+status = "draft"
+rest = 5
+open = ["1 2 3 5", "5 4 3 4 5", "1 7- 1 3 5", "1 5 6 4 5"]
+wait = ["5 4 3 4 2", "1 3 5 3 2"]
+answer = ["5 4 3 2 1", "3 4 2 7- 1", "6 5 3 2 1"]
+verse = ["5 6 7 8", "5 7 9 8"]
+back = ["8 7 6 5", "9 8 7 6 5"]
+theme = ["1 5- 1 3 5", "5 6 5 4 5"]
+close = ["5 4 3 2 1", "3 5 4 2 1"]
+ending = ["5 4 3 2 7- 1"]
+visit = { name = "Bayati on its fifth", semitones = [0, 2, 3, 5, 7, 9, 10], lowered = [9] }      # A. al-Masaud on a Saudi song of 1987 in Nahawand: Bayati enters on the fifth
+
+[ajam]
+status = "draft"
+rest = 5
+open = ["1 3 2 3 5", "5 6 5 3 5", "1 2 3 5", "1 5 6 4 5"]
+wait = ["5 4 3 4 2", "1 3 5 3 2"]
+answer = ["5 4 3 2 1", "3 4 2 7- 1", "6 5 4 2 1"]
+verse = ["5 6 7 8", "5 7 9 8"]
+back = ["8 7 6 5", "9 8 7 6 5"]
+theme = ["1 5- 1 3 5", "3 4 5 6 5"]
+close = ["5 4 3 2 1", "3 5 4 2 1"]
+ending = ["5 4 3 2 7- 1"]
+visit = { name = "Hijaz on its fifth", semitones = [0, 2, 4, 5, 7, 8, 11], lowered = [] }      # ours, after Rast's
+
+# Saba keeps low: its fourth is lowered, its second centre is the sixth, and it does not rest on the tonic's octave
+[saba]
+status = "draft"
+rest = 3
+open = ["1 2 3", "3 4 3 2 3", "1 3 4 3", "1 3 4 3"]
+wait = ["3 4 3 2", "1 2 3 2"]
+answer = ["3 4 2 1", "4 3 2 7- 1", "3 2 1"]
+verse = ["3 4 5 6", "3 5 6 7 6"]
+back = ["6 5 4 3", "7 6 5 4 3"]
+theme = ["1 2 3 4 3", "3 4 5 4 3"]
+close = ["4 3 2 1", "3 4 3 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Bayati", semitones = [0, 2, 3, 5, 7, 8, 10], lowered = [2] }      # ours: the fourth is raised, and comes down again on the way home
+
+[hijazkar]
+status = "draft"
+rest = 5
+open = ["1 2 3 5", "5 4 3 4 5", "1 7- 1 3 5", "1 5 6 4 5"]
+wait = ["5 4 3 4 2", "1 3 5 3 2"]
+answer = ["5 4 3 2 1", "3 4 3 2 1", "6 5 3 2 1"]
+verse = ["5 6 7 8", "8 7 6 7 8"]
+back = ["8 7 6 5", "9 8 7 6 5"]
+theme = ["8 7 6 5", "1 3 4 6 5"]
+close = ["5 4 3 2 1", "3 5 3 2 1"]
+ending = ["5 4 3 2 7- 1"]
+visit = { name = "Hijaz", semitones = [0, 1, 4, 5, 7, 8, 10], lowered = [] }      # ours: the seventh is let down
+
+[bayati_shuri]
+status = "draft"
+rest = 4
+open = ["1 3 4 3 4", "4 5 4 3 4", "1 7- 1 3 4", "1 4 5 3 4"]
+wait = ["4 3 4 3 2", "1 3 4 3 2"]
+answer = ["4 5 3 2 1", "3 4 2 7- 1", "4 3 2 1"]
+verse = ["4 5 6 7 8", "4 6 5 6 7"]
+back = ["8 7 6 5 4", "6 7 6 5 4"]
+theme = ["1 2 3 4 5 4", "4 5 6 5 4"]
+close = ["5 4 3 2 1", "4 5 4 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Bayati", semitones = [0, 2, 3, 5, 7, 8, 10], lowered = [2] }      # ours: the plain upper notes
+
+[sikah]
+status = "draft"
+rest = 3
+open = ["1 2 3", "3 2 1 2 3", "1 7- 1 2 3", "1 3 4 3"]
+wait = ["3 4 3 2", "1 2 3 2"]
+answer = ["3 2 1", "4 3 2 7- 1", "5 4 3 2 1"]
+verse = ["3 5 4 5 6", "3 4 6 7 8"]
+back = ["6 5 4 3", "8 7 6 5 3"]
+theme = ["1 2 3 5 4 3", "3 4 5 4 3"]
+close = ["5 4 3 2 1", "3 4 3 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Huzam", semitones = [0, 1, 3, 4, 7, 8, 10], lowered = [0] }      # Researchcatalogue 1053899: Sikah and Huzam both appear in one piece
+
+[huzam]
+status = "draft"
+rest = 3
+open = ["1 2 3", "3 4 3 2 3", "1 7- 1 2 3", "1 3 4 3"]
+wait = ["3 4 3 2", "1 2 3 2"]
+answer = ["3 2 1", "4 3 2 7- 1", "5 4 3 2 1"]
+verse = ["3 4 5 6", "3 5 6 7 8"]
+back = ["6 5 4 3", "8 7 6 5 3"]
+theme = ["1 2 3 5 4 3", "3 4 5 4 3"]
+close = ["5 4 3 2 1", "3 4 3 2 1"]
+ending = ["4 3 2 1 7- 1"]
+visit = { name = "Sikah", semitones = [0, 1, 3, 5, 7, 8, 10], lowered = [0] }      # the same

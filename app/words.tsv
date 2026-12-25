@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MPL-2.0
+# JALSA's words for a screen reader (fm1-reader): the text sent <TAB> what to say.
+# url: https://raw.githubusercontent.com/budzah/jalsa/main/app/web/words/
+JALSA	jalsa
+MAQAM	maqam
+TONIC	tonic
+VOICE	voice
+RHYTHM	rhythm
+TEMPO	tempo
+INTENSITY	intensity
+LIGHT	light
+MAIN	main
+FULL	full
+CLAPS	claps
+OCTAVE	octave
+QUARTER TONE	quarter tone
+MASTER TUNE	master tune
+PLAY	play
+STOP	stop
+ENDING	ending
+BASS	bass
+MUTE	mute
+DUM	dum
+TAK	tak
+SETTINGS	settings
+LANGUAGE	language
+NOT SAVED	not saved
+VERSION	version

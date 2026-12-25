@@ -1,0 +1,134 @@
+# The rhythm from the panel: PLAY, SEQ, SEL, ARP, GLO's taps, KNOB2, KNOB3, SELECT, and the screen in time.
+#   app/build/host/jalsa_host app/tests/rhythm.txt OUT_DIR
+master 4096
+wait 2000
+expect playing 0
+expect tempo 94
+turn SELECT 7
+wait 60
+expect rhythm 7
+expect tempo 165
+# PLAY: the rhythm runs, 82 pulses of eight places a minute
+tap PLAY
+wait 60
+expect playing 1
+expect npulse 1
+shot rhythm_play.png
+wait 2990
+expect npulse 5
+wait 1500
+expect nclap 12
+# hands meet on the clap (1.04 s into a cycle of 1.45 s), and are apart in between
+tap PLAY
+wait 60
+expect playing 0
+wait 1400
+tap PLAY
+wait 1070
+shot rhythm_clap.png
+wait 60
+shot rhythm_apart.png
+# the tape changes at the end of the cycle, and brings its own tempo with it
+turn SELECT 2
+wait 40
+expect rhythm 0
+expect rhythm_now 7
+wait 1500
+expect rhythm_now 0
+expect tempo 94
+expect playing 1
+# stopped, each tape starts at its own tempo, also one that the player had turned
+tap PLAY
+wait 60
+expect playing 0
+turn SELECT 1
+wait 60
+expect tempo 160
+turn K1 1
+turn SELECT 1
+wait 60
+expect tempo 112
+turn SELECT -1
+wait 60
+expect tempo 160
+turn SELECT -1
+wait 60
+expect tempo 94
+tap PLAY
+wait 60
+expect playing 1
+# EDIT: a fill; SEQ held: the ending
+tap EDIT
+wait 60
+expect sticker 15
+expect playing 1
+press SEQ
+wait 700
+expect sticker 16
+release SEQ
+wait 3700
+expect playing 0
+# ARP: the bass out and in
+tap ARP
+wait 60
+expect bass 0
+expect sticker 27
+tap ARP
+wait 60
+expect bass 1
+# SEL with a key: a part of the band out and in, and no note
+press SEL
+wait 30
+key 4 down 100
+wait 60
+expect mute 4
+expect notes 0
+key 4 up
+wait 30
+key 4 down 100
+wait 60
+expect mute 0
+key 4 up
+release SEL
+wait 60
+expect heat 1
+# GLO tapped in time: 120 a minute. A tonic set with GLO is no tap
+tap GLO
+wait 420
+tap GLO
+wait 420
+tap GLO
+wait 60
+expect tempo_near 120
+press GLO
+wait 30
+key 9 down 100
+wait 30
+key 9 up
+release GLO
+wait 200
+tap GLO
+wait 60
+expect tempo_near 120
+# KNOB2: the balance
+turn K2 3
+wait 60
+expect balance 3
+expect sticker 26
+turn K2 -20
+wait 60
+expect balance -8
+turn K2 8
+wait 60
+expect balance 0
+# keys play over the rhythm
+tap PLAY
+wait 60
+key 9 down 100
+wait 60
+expect notes 1
+expect playing 1
+key 9 up
+tap PLAY
+wait 60
+expect playing 0

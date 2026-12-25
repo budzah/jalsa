@@ -1,0 +1,32 @@
+# Khobeiti: a low stroke and two high ones, twice
+status = "measured"
+source = """Measured on twenty-two recordings, written in 4/4 (80, 152 to 174), 3/4 (120 to 160) and 2/4 (74, 75), all the same cycle: high strokes 0.40
+to 0.45 and 0.72 to 0.75 of the way to the next low one, the earlier where it is written in three. The loudest is the first high stroke of the second half."""
+ours = "which light strokes are left out of the light line"
+note = "Written in 4/4, 3/4 and 2/4 by different people: one rhythm."
+pulses = 2
+steps = 8
+beat = 4            # places in a counted beat: `tempo` counts these
+tempo = 160
+kit = "frame"
+light = "D..T|..T.|D..T|..T."
+main  = "D.kT|..T.|D.kT|..T."
+full  = "DkkT|.kTk|DkkT|.kTk"
+# the other hands: the big low drum (B) and the one that answers it (M, softer m); the claps (X, lighter x); the riq
+low   = "B..m|..m.|B...|..M."
+claps = "...X|..x.|...X|..x."
+riq   = "x.x.|..x.|x.x.|..x."
+feel = [0, 0, -10, 45, 20, 0, -8, 0]
+# how loud each place of the cycle is for a full stroke, in dB: measured, the median of the eighteen
+accents = [0, 0, 0, -2, 0, 0, -1, 0, -1, 0, 0, 0, 0, 0, -3, 0]
+# the bass, ours: degrees of the maqam over the place grid ("," an octave lower, "'" higher, "~" slides in, "!" leans on it,
+# x a dead note, - still sounding, . silent)
+bass_light = "1! - - - - - 5, - | 1 - - - . . . ."
+bass_main  = "1! - - x . . 5, - | 1 - - . . . 7, - | 1! - - x . . 5, - | 4 - - 5 - - 7,~ -"
+bass_full  = "1! - - x . 1 1' - | 1 - - 5, - . 7, - | 1! - - 3 - - 4 - | 5! - - 4 - 3 2~ -"
+
+# The song on this rhythm, half a phrase in whole cycles: X where the melody leans, x a note between, o one more when it is
+# busy; F and f the short answer that fills the gap before the next phrase. Ours, laid on the strokes above.
+song_a     = "X..x..X.X..x..X.|X.......F.oF..f."
+song_b     = "...X..x.X..x..X.|X.......F.oF..F."
+song_theme = "X.ox..X.X.ox..X.|X..x..X...F.f.F."

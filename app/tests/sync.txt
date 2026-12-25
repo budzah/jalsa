@@ -1,0 +1,168 @@
+# The clock shared with other machines, through the panel (engine/sync.c, app.c).
+#   app/build/host/jalsa_host app/tests/sync.txt OUT_DIR
+wait 2500
+expect sync_mode 0
+expect sync_led 0
+turn SELECT 7
+wait 100
+expect starts_out 0
+# leading: PLAY is told, and Stop
+tap PLAY
+wait 1000
+expect starts_out 1
+tap PLAY
+wait 100
+expect stops_out 1
+# a computer starts it: 21 ms a clock is 119 a minute
+midi FA
+clock 100 21
+expect playing 1
+expect sync_led 1
+expect tempo 119
+shot sync_led.png
+# KNOB1 cannot argue with the leader
+turn K1 5
+clock 20 21
+expect tempo 119
+expect starts_out 1
+midi FC
+wait 60
+expect playing 0
+wait 1500
+expect sync_led 0
+expect tempo 119
+# Settings, second leaf, KNOB1: whose clock. Kept through power-off
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 60
+turn SELECT 1
+wait 60
+turn K1 1
+wait 1000
+expect sync_mode 1
+shot sync_page.png
+tap HOME
+wait 60
+midi FA
+clock 40 21
+wait 1000
+expect playing 0
+reboot
+wait 2500
+expect sync_mode 1
+expect language 0
+# the melody's channel, and the band's own notes out: off to begin with
+expect midi_chan 0
+expect band_told 0
+midi 90 3E 64
+wait 60
+expect notes 1
+midi 80 3E 00
+wait 60
+# notes held on a keyboard (the strings, which sound until they are let go) while the channel is changed: they end when their keys do
+turn PRESET 4
+wait 60
+midi 90 3E 64
+midi 91 45 64
+wait 60
+expect notes 2
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 60
+turn SELECT 1
+wait 60
+turn K2 3
+turn K3 1
+wait 60
+expect midi_chan 3
+shot midi_page.png
+wait 900
+tap HOME
+wait 200
+midi 80 3E 00
+midi 91 45 00
+wait 2500
+expect notes 0
+midi 90 3E 64
+wait 60
+expect notes 0
+midi 92 3E 64
+wait 60
+expect notes 1
+midi 82 3E 00
+tap PLAY
+wait 2000
+tap PLAY
+wait 60
+expect band_told 1
+# one pitch, two holders: held on channel 1, played on channel 2 once that is the one listened to; the first key's release does not
+# take the second one's note, and the second's ends it
+
+wait 2500
+midi 82 3E 00
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 60
+expect leaf 1
+wait 60
+turn K2 -2
+wait 60
+expect midi_chan 1
+midi 90 3E 64
+wait 60
+expect notes 1
+turn K2 1
+wait 60
+expect midi_chan 2
+midi 91 3E 64
+wait 60
+midi 80 3E 00
+wait 2500
+expect notes 1
+midi 81 3E 00
+wait 2500
+expect notes 0
+# the same with a key of the panel, whichever is let go first
+tap HOME
+wait 60
+key 9 down 100
+wait 60
+expect notes 1
+midi 91 3E 64
+wait 60
+key 9 up
+wait 2500
+expect notes 1
+midi 81 3E 00
+wait 2500
+expect notes 0
+midi 91 3E 64
+wait 60
+key 9 down 100
+wait 60
+midi 81 3E 00
+wait 2500
+expect notes 1
+key 9 up
+wait 2500
+expect notes 0
+# HOME silences a note whose end never comes, and nothing of it is remembered
+midi 91 3E 64
+wait 60
+tap HOME
+wait 2500
+expect notes 0
+key 9 down 100
+wait 60
+key 9 up
+wait 2500
+expect notes 0

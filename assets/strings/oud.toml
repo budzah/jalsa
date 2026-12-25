@@ -1,0 +1,14 @@
+# The oud, as a plucked string
+# Measured from the open strings of an Arabic oud (C2 F2 A2 D3 G3 C4, three plucks each): the level and the decay of up to 44 overtones a string.
+status = "measured"
+decay = 14.9          # dB a second that every overtone loses
+bright = 16.9          # ... and what is added at 1 kHz, growing with the square of the frequency
+pluck = 0.17          # the risha strikes about a sixth of the way along
+echo = 0.55
+second = 0.85         # the course's other string
+spread = 2.5          # cents
+soft = 110
+damp = 32000
+length = 1400
+# the body: the level, in dB, that it gives a pluck at each frequency
+body = [[60, -12.8], [68, -10.3], [76, -6.4], [86, -9.4], [97, -7.1], [109, -3.4], [123, -4.8], [139, 1.0], [157, 0.7], [177, -0.5], [199, 0.3], [225, 0.9], [254, -0.4], [286, -0.5], [322, -0.8], [364, -3.3], [410, -2.6], [462, -2.0], [521, -0.9], [588, -5.0], [663, -7.4], [747, -4.3], [843, -4.3], [950, -7.0], [1072, -9.7], [1208, -11.7], [1363, -11.6], [1537, -14.7], [1733, -14.4], [1954, -18.1], [2203, -17.6], [2484, -18.2], [2801, -22.5], [3159, -22.6], [3562, -23.7], [4017, -26.7], [4529, -27.0], [5107, -27.6], [5759, -28.5], [6494, -30.6], [7323, -34.6], [8258, -37.9], [9312, -40.0], [10500, -42.3]]

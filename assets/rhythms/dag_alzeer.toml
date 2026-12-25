@@ -1,0 +1,32 @@
+# Dag Alzeer: the sword dance (ardah) of the Al-Baha mountains. Two threes, and the bright stroke is on the second of each
+status = "measured"
+source = """Written as "a slow rhythm in three and its multiples, tum tak tek". Measured on ten recordings of the bands that play it: all have one cycle of six
+places in 897 to 1,023 ms, and most a phrase of two cycles. The big zir is on 1 and 4 in all of them; the loudest high stroke is on 2 and 5, not on the beat."""
+ours = "the k strokes, the bass, and which of the two cycles comes first"
+note = "The men carry swords, daggers or rifles, and most of them a frame drum, so the clappers' line is played on frame drums here, on the bright stroke. The zir is a big barrel drum struck with sticks, and there are always two, a third to an octave apart: both on 1 and mostly on 4, the smaller alone on 3."
+pulses = 4
+steps = 3
+beat = 3            # places in a counted beat: `tempo` counts these
+tempo = 134         # the fastest measured; their mean is 125
+kit = "zir"
+light = "DT.|DT.|DT.|DT."
+main  = "DTt|dTt|DTt|dT."
+full  = "DTt|dTt|DTt|DTk"
+# the other hands: the big zir (B) and the smaller one that answers it (M, softer m), or both at once (W); the claps (X, lighter x); the riq
+low   = "W.M|W..|W.M|W.m"
+claps = ".x.|.X.|.x.|.X."
+riq   = "...|...|...|..."
+feel = [0, 6, 0]
+# how loud each place of the cycle is for a full stroke, in dB: measured
+accents = [0, 0, 0, -2, 0, 0, 0, 0, 0, -2, 0, 0]
+# the bass, ours: degrees of the maqam over the place grid ("," an octave lower, "'" higher, "~" slides in, "!" leans on it,
+# x a dead note, - still sounding, . silent). It stands with the big zir and leaves the bright stroke free
+bass_light = "1! - . | 1 - . | 1! - . | 5, - -"
+bass_main  = "1! . 1 | 1 - . | 1! . 1 | 5, - 7,"
+bass_full  = "1! x 1 | 1 - 5, | 1! x 3 | 4 - 2~"
+
+# The song on this rhythm, half a phrase in whole cycles: X where the melody leans, x a note between, o one more when it is
+# busy; F and f the short answer that fills the gap before the next phrase. Ours, laid on the strokes above.
+song_a     = "X.x|X.x|X.x|X..|X..|...|F.f|F.f"
+song_b     = "..x|X.x|X..|X.x|X..|X..|..F|F.f"
+song_theme = "X.x|X.x|X.x|X..|X.x|X..|F.f|F.f"

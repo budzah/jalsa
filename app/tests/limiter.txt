@@ -1,0 +1,170 @@
+# The mix under load in the host simulator: six notes at full velocity on every voice must stay at or under -1 dBFS.
+#   app/build/host/jalsa_host app/tests/limiter.txt OUT_DIR
+master 4096
+wait 600
+# oud
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# qanun
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# ney
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# kaman
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# strings
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# rababa
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# bell
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900
+turn PRESET 1
+wait 60
+# organ
+peakreset
+key 0 down 127
+key 4 down 127
+key 7 down 127
+key 11 down 127
+key 14 down 127
+key 19 down 127
+wait 700
+expect notes 6
+expect peak_db_max -1
+expect peak_db_min -10
+key 0 up
+key 4 up
+key 7 up
+key 11 up
+key 14 up
+key 19 up
+wait 900

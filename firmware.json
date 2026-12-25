@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "jalsa",
+  "name": "JALSA",
+  "author": "Budzah",
+  "license": "MPL-2.0",
+  "tagline": "a pocket band for Khaleeji music: nine rhythms, ten tracks and Arabic scales",
+  "description": "In the Gulf, a jalsa is an evening when friends sit down together and make music. JALSA turns the FM-1 into the band. Choose one of nine Khaleeji rhythms and press PLAY: drums, hand claps and bass start, and you play the melody on the oud, the qanun or one of six other instruments, in Arabic scales with real quarter tones. Change any beat on the lit keys, record two loops, or let JALSA write you a song. There is echo, room, chorus and tape, and it can follow a MIDI clock or lead one. The screen is in English or Arabic. This is a beta.",
+  "tags": ["arranger", "synth", "drum-machine", "fm", "generative"],
+  "install": "https://thefirmwarehub.com/",
+  "site": "https://github.com/budzah/jalsa",
+  "source": "https://github.com/budzah/jalsa",
+  "screenshot": "docs/img/home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader"]
+  }
+}

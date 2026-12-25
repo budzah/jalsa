@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: MPL-2.0
+# JALSA on every push to main: the tests in the host simulator, the FM-1 package and the browser emulator.
+# Everything the jobs fetch is pinned by the base's tools/toolchain.lock (JieLi's toolchain, the SDK's three files, uv,
+# the Python packages) or by a commit here (the actions, Emscripten), after the base's own host-tests.yml.
+#
+# Each job keeps its log and its outputs as a workflow artifact; a job that fails says why in an annotation, with the end of its log.
+#
+# The package is built as the version in VERSION. A release for the Firmware Hub, signed, is release.yml's work, from a tag.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    name: Tests in the simulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive           # the base and its board support
+
+      - name: Python and Pillow, as the base pins them
+        run: |
+          sudo apt-get install -y -qq libfribidi0
+          base/tools/setup_toolchain.sh --only uv,python
+          base/.venv/bin/python -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
+
+      - name: Tests
+        run: |
+          mkdir -p out
+          PYTHON=base/.venv/bin/python ./run_tests.sh out/tests 2>&1 | tee out/tests.txt
+
+      - name: The generated data in the repository is what the build makes
+        run: git diff --stat --exit-code -- app/data app/web/words firmware.json 2>&1 | tee out/generated.txt
+
+      - name: Say why it failed
+        if: failure()
+        run: |
+          [ -f out/tests.txt ] || exit 0
+          msg=$({ tail -n 25 out/tests.txt; tail -n 8 out/generated.txt 2>/dev/null || true; } | cut -c1-300 | sed -e 's/%/%25/g' | tr -d '\r' | awk '{ printf "%s%%0A", $0 }')
+          echo "::error title=Tests in the simulator: the log's end::$msg"
+
+      - name: The tapes on one sheet
+        if: always()
+        run: base/.venv/bin/python tools/contact_sheet.py out/tests out/home.png || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: tests
+          path: |
+            out/tests.txt
+            out/generated.txt
+            out/home.png
+            out/tests/*.log
+            out/tests/*.wav
+
+
+  package:
+    name: FM-1 package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      # The downloads, each re-checked against the base's toolchain.lock on every run.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # v6.1.0
+        with:
+          path: base/.toolchain/downloads
+          key: tools-${{ runner.os }}-${{ hashFiles('base/tools/toolchain.lock') }}
+
+      - name: The pinned toolchain, the SDK's three files, Python
+        run: |
+          sudo apt-get install -y -qq libfribidi0
+          base/tools/setup_toolchain.sh --only uv,python,jieli,ac79-sdk
+
+      - name: Build the package
+        run: |
+          mkdir -p out
+          v=$(cat VERSION)                      # the version as a release builds it: what is tested is what will be tagged
+          PYTHON=base/.venv/bin/python ./build.sh --release "$v" 2>&1 | tee out/package.txt
+          cp "app/build/jalsa-$v.fwsc" app/build/jalsa.bin app/build/sizes.json app/build/firmware.json out/
+          base/.venv/bin/python tools/budget.py app/build/sizes.json 2>&1 | tee out/budget.txt
+
+      # The official V15, from M-VAVE's own repository at a fixed commit; preflight.sh checks its SHA-256.
+      - name: Rehearse the install in simulation
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/FM-1_015.fwsc" https://raw.githubusercontent.com/m-vave/fm1_open/b178ac43c25f010c60a878056fb5331fe693fd62/sdk/firmware/FM-1_015.fwsc
+          tools/preflight.sh "app/build/jalsa-$(cat VERSION).fwsc" "$RUNNER_TEMP/FM-1_015.fwsc" 2>&1 | tee out/preflight.txt
+
+      - name: The folder that installs it from a computer
+        run: base/.venv/bin/python tools/make_install_kit.py "app/build/jalsa-$(cat VERSION).fwsc" out/kit "$(tr - ' ' < VERSION), build ${GITHUB_SHA::7}"
+
+      - name: Say why it failed
+        if: failure()
+        run: |
+          [ -f out/package.txt ] || exit 0
+          msg=$({ tail -n 22 out/package.txt; tail -n 8 out/preflight.txt 2>/dev/null || true; } | cut -c1-300 | sed -e 's/%/%25/g' | tr -d '\r' | awk '{ printf "%s%%0A", $0 }')
+          echo "::error title=FM-1 package: the log's end::$msg"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: package
+          path: |
+            out/package.txt
+            out/budget.txt
+            out/preflight.txt
+            out/kit
+            out/sizes.json
+            out/firmware.json
+            out/jalsa-*.fwsc
+            out/jalsa.bin
+
+
+  emulator:
+    name: Browser emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Python, and the screen reader's page
+        run: |
+          sudo apt-get install -y -qq libfribidi0
+          base/tools/setup_toolchain.sh --only uv,python,fm1-reader
+
+      # A fixed version from emsdk at a fixed commit, the one the base's release workflow uses.
+      - name: Emscripten 6.0.10
+        run: |
+          git clone -q https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          git -C "$RUNNER_TEMP/emsdk" checkout -q a2b92777574c2feda07994cd4f1079a3dfc151f8
+          "$RUNNER_TEMP/emsdk/emsdk" install 6.0.10
+          "$RUNNER_TEMP/emsdk/emsdk" activate 6.0.10
+
+      - name: Build the emulator
+        run: |
+          mkdir -p out
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          emcc --version | head -1
+          PYTHON=base/.venv/bin/python ./build.sh --web 2>&1 | tee out/emulator.txt
+          cp -R app/build/emu out/emu
+          cp tools/emu_serve.py out/emu/serve.py      # python3 serve.py opens it, on a port that is free
+          du -sh out/emu | tee -a out/emulator.txt
+
+      - name: Say why it failed
+        if: failure()
+        run: |
+          [ -f out/emulator.txt ] || exit 0
+          msg=$(tail -n 30 out/emulator.txt | cut -c1-300 | sed -e 's/%/%25/g' | tr -d '\r' | awk '{ printf "%s%%0A", $0 }')
+          echo "::error title=Browser emulator: the log's end::$msg"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: emulator
+          path: |
+            out/emulator.txt
+            out/emu

@@ -1,0 +1,223 @@
+# What the screen says back: the power-on card, the stickers, the octave badge, and the wheel on KNOB4.
+#   app/build/host/jalsa_host app/tests/feedback.txt OUT_DIR
+# A sticker is named by its place among the labels in assets/lettering/words.toml: tempo 0, percussion 1, claps 2,
+# echo 3, light 4, main 5, full 6, maqam 7, tonic 8, quarter 9, tune 10, octave 11, drone 12, ornament 13,
+# tremolo 14, fill 15, ending 16, record 17, loop 18, save 19, recall 20, voice 21, soon 22, bend 23,
+# play 24, stop 25, balance 26, bass 27, dum 28, tak 29. The rhythm's controls are in rhythm.txt.
+wait 300
+# the power-on card is up, and the first touch sends it away: the note plays at once
+expect boot 1
+expect sticker -1
+key 9 down 100
+wait 60
+expect boot 0
+expect notes 1
+key 9 up
+wait 400
+
+# the octave: its sticker for a moment, and the badge for as long as it is not 0
+tap OCT+
+wait 60
+expect octave 1
+expect sticker 11
+expect sticker_val 1
+shot sticker_octave.png
+wait 1300
+expect sticker -1
+shot badge_octave.png
+# at the end of its range the press is still seen
+tap OCT+
+tap OCT+
+wait 60
+expect octave 2
+expect sticker 11
+expect sticker_val 2
+tap OCT-
+tap OCT-
+wait 60
+expect octave 0
+expect sticker_val 0
+wait 1300
+
+# knobs: tempo, the clappers, master tune and quarter-tone depth with EDIT
+turn K1 1
+wait 60
+expect tempo 95
+expect sticker 0
+expect sticker_val 95
+shot sticker_tempo.png
+turn K3 1
+wait 60
+expect sticker 2
+expect sticker_val 4
+shot sticker_claps.png
+press EDIT
+turn K1 -7
+wait 60
+expect tune -7
+expect sticker 10
+expect sticker_val -7
+shot sticker_tune.png
+turn K2 5
+wait 60
+expect sticker 9
+expect sticker_val -55
+turn K2 -5
+turn K1 7
+release EDIT
+wait 60
+expect tune 0
+expect depth -50
+
+# a note's quarter tone, and the tonic: the note is written on the sticker
+press EDIT
+wait 30
+key 16 down 100
+wait 30
+key 16 up
+wait 30
+release EDIT
+wait 60
+expect low 0x210
+expect sticker 9
+expect sticker_val 9
+shot sticker_quarter.png
+press EDIT
+wait 30
+key 16 down 100
+wait 30
+key 16 up
+wait 30
+release EDIT
+wait 60
+expect low 16
+press GLO
+wait 30
+key 7 down 100
+wait 30
+key 7 up
+wait 30
+release GLO
+wait 60
+expect tonic 0
+expect sticker 8
+expect sticker_val 0
+shot sticker_tonic.png
+press GLO
+wait 30
+key 9 down 100
+wait 30
+key 9 up
+wait 30
+release GLO
+wait 60
+expect tonic 2
+
+# the voice and the maqam say their names; the rhythm's name is the title itself
+turn PRESET 1
+wait 60
+expect sticker 21
+shot sticker_voice.png
+turn PRESET -1
+turn ALGO 7
+wait 60
+expect sticker 7
+shot sticker_maqam.png
+turn ALGO -7
+wait 500
+expect maqam 0
+turn SELECT 1
+wait 60
+expect sticker -1
+turn SELECT -1
+wait 60
+
+# the intensity is a word alone
+tap SEL
+wait 60
+expect heat 2
+expect sticker -2
+expect sticker_val 6
+shot sticker_full.png
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 1
+
+# FX, ENV, LFO, SAVE and REC say what they did
+tap FX
+wait 60
+expect sticker 30
+expect sticker_val 104
+shot sticker_fx.png
+tap ENV
+wait 60
+expect sticker 32
+expect sticker_val 12
+tap LFO
+wait 60
+expect sticker 13
+tap SAVE
+wait 60
+expect sticker 19
+tap REC
+wait 60
+expect sticker 63
+expect sticker_val 79
+tap REC
+wait 60
+expect loop1 0
+# EDIT and GLO alone say what they do with a key
+tap EDIT
+wait 60
+expect sticker 9
+shot sticker_edit.png
+tap GLO
+wait 60
+expect sticker 8
+# HOME clears it
+tap HOME
+wait 60
+expect sticker -1
+
+# KNOB4: the echo, and turning it brings the effects back (FX was tapped off above)
+expect fx 0
+turn K4 2
+wait 60
+expect echo 6
+expect fx 1
+expect sticker 3
+expect sticker_val 6
+shot sticker_echo.png
+turn K4 -2
+wait 60
+expect echo 4
+# a keyboard's own wheel bends it too: full throw is a whole tone
+midi 90 3C 64
+midi E0 7F 7F
+wait 200
+expect engine_bend 199
+midi E0 00 40
+wait 300
+expect engine_bend 0
+midi 80 3C 00
+wait 400
+expect notes 0
+
+# HOME brings the bend home whoever made it: a keyboard's wheel left up while KNOB4 is at rest
+midi 90 3C 64
+midi E0 7F 7F
+wait 200
+expect engine_bend 199
+tap HOME
+wait 400
+expect notes 0
+expect engine_bend 0
+# ... so a note played from the panel after it is in tune
+key 9 down 100
+wait 100
+expect engine_bend 0
+key 9 up
+wait 400
+

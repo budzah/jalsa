@@ -1,0 +1,48 @@
+# Fitted to eleven notes of a solo violin (VSCO 2 CE, CC0), together with the body in engine/fx.c: the overtones are within 4.0 dB, weighted. How it
+# moves is measured on violins played the Arab way: slides of 40 to 70 ms, a vibrato of 4.5 to 5.8 Hz and 15 to 30 cents, 1 to 3 dB between two notes.
+arabic = "كمان"
+latin = "Kaman"
+draft = true
+algorithm = 3
+feedback = 6
+gain = -7.5
+body = true
+glide = 50
+drift = 7
+bite = 84
+vibrato = { rate = 5.2, depth = 22, delay = 240 }
+noise = { level = 78, decay = 52, sustain = 56, colour = 150 }
+
+[[op]]            # 1: the string's edge, through 2: bright as the bow bites, then it settles
+ratio = 1.0
+level = 111
+attack = 36
+decay = 78
+sustain = 121
+release = 54
+velocity = 3
+key_level = -2
+
+[[op]]            # 2
+ratio = 1.0
+level = 108
+attack = 38
+decay = 80
+sustain = 122
+release = 54
+velocity = 3
+
+[[op]]            # 3: more of it on the low strings
+ratio = 1.0
+level = 94
+attack = 38
+release = 54
+velocity = 3
+key_level = -9
+
+[[op]]            # 4: what is heard
+ratio = 1.0
+level = 124
+attack = 46
+release = 58
+velocity = 2

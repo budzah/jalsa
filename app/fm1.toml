@@ -1,0 +1,21 @@
+# JALSA's build settings (base/tools/build.py)
+name = "JALSA"                 # APP_NAME is in app.h; this names the build's files
+id_prefix = "FM-1_493"         # JALSA's identity: development builds are FM-1_49300, releases FM-1_493XXYYZZ.
+usb_manufacturer = "JALSA"
+usb_product = "JALSA FM-1"
+usb_serial = true              # a serial number of its own (and app.h's mark in it): without one a Mac shows the name it kept
+                               # for whatever was on that port before
+o2 = ["engine/engine.c"]       # the sound engine, compiled on its own at -O2
+gen = ["../tools/gen_data.py", "../tools/lettering.py", "../tools/scenes.py"]   # assets/ -> app/data/ before every build
+words = "words.tsv"
+ble = false                    # no Bluetooth in this release
+# the site and firmware.json, for firmware hubs
+tagline = "a pocket band for Khaleeji music: nine rhythms, ten tracks and Arabic scales"
+licence = "MPL-2.0"
+repo = "https://github.com/budzah/jalsa"
+install = "https://thefirmwarehub.com/"          # the hub installs it, once it is listed
+site = "https://github.com/budzah/jalsa"
+screenshot = "docs/img/home.png"      # for a hub's card, relative to the repository's root
+author = "Budzah"
+description = "In the Gulf, a jalsa is an evening when friends sit down together and make music. JALSA turns the FM-1 into the band. Choose one of nine Khaleeji rhythms and press PLAY: drums, hand claps and bass start, and you play the melody on the oud, the qanun or one of six other instruments, in Arabic scales with real quarter tones. Change any beat on the lit keys, record two loops, or let JALSA write you a song. There is echo, room, chorus and tape, and it can follow a MIDI clock or lead one. The screen is in English or Arabic. This is a beta."
+tags = ["arranger", "synth", "drum-machine", "fm", "generative"]

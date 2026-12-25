@@ -1,0 +1,7 @@
+arabic = "عود"
+latin = "Oud"
+draft = true
+string = "oud"          # a plucked string: assets/strings/oud.toml
+octave = -1             # three taqsims that were measured live between D3 and C4: an octave under these keys
+gain = 5.3
+pitch_env = { cents = 5, time = 44 }

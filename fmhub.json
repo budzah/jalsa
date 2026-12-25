@@ -1,0 +1,13 @@
+{
+  "what": "A pocket band for Khaleeji music, the music of the Arabian Gulf. Choose one of nine rhythms, press PLAY and join the drums, claps and bass on oud, qanun or six other instruments. Change any beat on the lit keys, record two loops, or let JALSA write you a song. In English and Arabic. Beta.",
+  "displayname": "JALSA",
+  "author": "Budzah",
+  "kinds": [
+    "groove",
+    "synth"
+  ],
+  "sounds": "CC0: Versilian Community Sample Library and VSCO 2 Community Edition (drums, hand claps, jingles)",
+  "image": "docs/card.png",
+  "color": "#E4472B",
+  "cheat": "https://github.com/budzah/jalsa/blob/main/docs/CHEATSHEET.pdf"
+}

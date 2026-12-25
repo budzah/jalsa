@@ -1,0 +1,46 @@
+# Fitted to twelve held notes of two rababas, up to 14 overtones. They agree: the skin rings between 500 and 1,250 Hz, whatever the note, and the pitch
+# itself lies 5 to 15 dB under it. That is its voice through the nose. Within 2.1 dB, weighted, at six notes from F3 to E5.
+arabic = "ربابة"
+latin = "Rababa"
+draft = true
+algorithm = 2
+feedback = 7
+gain = -0.6
+glide = 55
+pitch_env = { cents = -30, time = 52 }          # the finger leans into the hair
+vibrato = { rate = 5.4, depth = 20, delay = 260 }
+noise = { level = 92, decay = 56, sustain = 70, colour = 150 }      # the bow's grip, then a breath of hair
+
+[[op]]            # 1: the skin's edge
+ratio = 5.0
+level = 92
+attack = 52
+sustain = 125
+release = 46
+velocity = 3
+key_level = -9
+
+[[op]]            # 2: the hair on the string, through 3
+ratio = 1.0
+level = 90
+attack = 50
+sustain = 125
+release = 46
+velocity = 2
+key_level = -7
+
+[[op]]            # 3: the skin
+ratio = 1.0
+level = 106
+attack = 46
+release = 46
+velocity = 2
+key_level = -4
+
+[[op]]            # 4: the string
+ratio = 1.0
+level = 118
+attack = 46
+release = 50
+velocity = 2
+key_level = 2

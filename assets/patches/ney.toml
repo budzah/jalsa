@@ -1,0 +1,43 @@
+# Fitted to eleven notes of two neys, their low register and their scale: within 6.2 dB, weighted. The tube loses its overtones as it climbs: almost a
+# flute at the top.
+arabic = "ناي"
+latin = "Ney"
+draft = true
+algorithm = 3
+feedback = 0
+gain = -2.7
+glide = 22
+pitch_env = { cents = -24, time = 46 }
+vibrato = { rate = 4.8, depth = 9, delay = 350 }
+noise = { level = 110, decay = 66, sustain = 100, colour = 90 }
+
+[[op]]            # 1: the edge, through 2
+ratio = 1.0
+level = 105
+attack = 44
+release = 52
+velocity = 3
+key_level = -6
+
+[[op]]            # 2: gone by the upper register
+ratio = 2.0
+level = 83
+attack = 46
+release = 52
+velocity = 2
+key_level = -17
+
+[[op]]            # 3: the octave the low register leans on
+ratio = 1.0
+level = 106
+attack = 48
+release = 52
+velocity = 3
+key_level = -8
+
+[[op]]            # 4: the tube
+ratio = 1.0
+level = 124
+attack = 50
+release = 52
+velocity = 2

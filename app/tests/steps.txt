@@ -1,0 +1,227 @@
+# The step sequencer on the keys and their lights (app/ui/steps.c).
+#   app/build/host/jalsa_host app/tests/steps.txt OUT_DIR
+wait 2000
+expect steps 0
+turn SELECT 7
+wait 100
+# SEQ opens it, with a light that runs up the keys: Khaliji's dum is on places 1, 7 and 15; the white keys show them, the black
+# ones the hands
+tap SEQ
+wait 60
+leds
+wait 1500
+expect steps 1
+expect steps_part 0
+expect steps_own 0
+expect step_row 16449
+expect loop1 0
+expect playing 0
+expect lit_keys 16779267
+leds
+shot steps_original.png
+# an empty place touched: a stroke, as loud as the touch, in a pattern of the player's own; held, a knob turns it
+key 6 down 100
+wait 60
+expect step_held 12
+expect steps_own 128
+expect step_row 16457
+expect notes 0
+turn K1 -4
+wait 40
+expect step_held 8
+expect tempo 165
+turn K2 5
+turn K3 2
+turn K4 3
+wait 40
+expect step_held 1880
+shot steps_held.png
+key 6 up
+wait 60
+expect step_row 16457
+# a knob with no step held is the panel's again
+turn K1 1
+wait 40
+expect tempo 166
+turn K1 -1
+wait 40
+# a stroke held is only looked at; tapped, it goes
+key 6 down 100
+wait 500
+key 6 up
+wait 60
+expect step_row 16457
+key 6 down 100
+wait 80
+key 6 up
+wait 60
+expect step_row 16449
+# two held together, turned together
+key 0 down 100
+key 24 down 100
+wait 40
+turn K1 -2
+wait 40
+key 0 up
+wait 40
+key 24 up
+wait 40
+expect step_row 16449
+# a black key: another hand
+key 13 down 100
+wait 60
+key 13 up
+expect steps_part 5
+# mine, and the tape's own, from one to the other; both are kept
+key 25 down 100
+wait 60
+key 25 up
+wait 60
+expect steps_own 0
+key 25 down 100
+wait 60
+key 25 up
+wait 60
+expect steps_own 128
+# it runs: a light along the keys; REC keeps what is struck on the black ones
+tap PLAY
+wait 300
+expect playing 1
+leds
+tap REC
+wait 60
+expect steps_live 1
+expect loop1 0
+key 22 down 100
+wait 900
+key 22 up
+expect step_row 0
+key 13 down 100
+wait 60
+key 13 up
+wait 200
+shot steps_live.png
+tap REC
+wait 60
+expect steps_live 0
+# EDIT still asks for a fill, and SEQ held for the ending
+tap EDIT
+wait 1500
+expect playing 1
+press SEQ
+wait 800
+release SEQ
+wait 3000
+expect playing 0
+expect steps 1
+# the sound: its bass, with the note put on the maqam's fifth
+key 17 down 100
+wait 60
+key 17 up
+expect steps_part 7
+key 4 down 100
+wait 60
+turn K1 4
+wait 60
+shot steps_bass.png
+# nothing plays: each click of the note is heard as it is turned, and the bass's own key plays the note put last
+expect bass_note 45
+turn K1 1
+wait 60
+expect bass_note 46
+turn K1 -2
+wait 60
+expect bass_note 43
+key 4 up
+wait 60
+key 17 down 100
+wait 60
+expect bass_note 43
+key 17 up
+wait 60
+# Sawt Arabi has 24 places: twelve at a time
+turn SELECT -3
+wait 200
+key 1 down 100
+wait 60
+key 1 up
+expect step_row 81921
+expect lit_keys 3
+key 20 down 100
+wait 60
+key 20 up
+wait 60
+expect lit_keys 1048722
+shot steps_long.png
+# HOME closes it, and the keys are notes again; SAVE keeps the pattern
+tap HOME
+wait 100
+expect steps 0
+key 9 down 100
+wait 60
+expect notes 1
+key 9 up
+tap SAVE
+wait 300
+# and it is there after a power-off; what was not saved is not
+reboot
+wait 2500
+expect steps 0
+expect steps_own 128
+turn SELECT 3
+wait 100
+tap SEQ
+wait 600
+expect steps 1
+key 17 down 100
+wait 60
+key 17 up
+wait 40
+expect steps_part 7
+expect loop1 0
+# the two keys that throw away have to be held: this hand's steps, then the whole pattern
+key 22 down 100
+wait 200
+key 22 up
+wait 40
+expect steps_own 128
+key 22 down 100
+wait 900
+key 22 up
+wait 40
+expect step_row 0
+key 25 down 100
+wait 900
+key 25 up
+wait 40
+expect steps_own 0
+reboot
+wait 2500
+expect steps_own 128
+# SEQ with a black key: its drum rolls while both are held, whether the steps are open or not, and SEQ then does nothing else
+tap PLAY
+wait 300
+press SEQ
+wait 40
+key 1 down 110
+wait 500
+key 1 up
+wait 40
+release SEQ
+wait 60
+expect playing 1
+expect steps 1
+# SEQ let go first, the key still down: the roll is over all the same
+press SEQ
+wait 40
+key 1 down 110
+wait 300
+expect rolling 1
+release SEQ
+wait 60
+expect rolling 0
+expect steps 1
+key 1 up
+wait 60
+tap PLAY
+wait 60

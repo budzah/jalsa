@@ -1,0 +1,47 @@
+arabic = "جرس"
+latin = "Bell"
+draft = true
+algorithm = 4
+feedback = 0
+gain = 5.2
+chorus = 80
+
+[[op]]            # 1: the tine
+ratio = 14.0
+level = 94
+decay = 50
+sustain = 70
+hold = 70
+release = 40
+velocity = 6
+
+[[op]]
+ratio = 1.0
+level = 124
+decay = 64
+sustain = 114
+hold = 88
+release = 60
+velocity = 3
+key_rate = 3
+
+[[op]]
+ratio = 1.0
+level = 111
+decay = 70
+sustain = 108
+hold = 90
+release = 50
+velocity = 5
+key_level = -6
+
+[[op]]
+ratio = 1.0
+detune = 3
+level = 120
+decay = 64
+sustain = 110
+hold = 90
+release = 60
+velocity = 3
+key_rate = 3

@@ -1,0 +1,32 @@
+# Samri, in three
+status = "measured"
+source = """Measured on three recordings in 3/4, at 90 and 98: six quavers, low on 1 and 4, high on 2, 3 and 5, a middle drum
+on 6; the fourth is the loudest, and the quavers off the beat come a little late."""
+ours = "the k strokes between the quavers"
+note = "Samri has other forms, also in two and in four. This is the one in three."
+pulses = 3
+steps = 4
+beat = 4            # places in a counted beat: `tempo` counts these
+tempo = 94
+kit = "frame"
+light = "D.T.|T.D.|T..."
+main  = "D.T.|T.D.|T.t."
+full  = "DkT.|TkDk|T.tk"
+# the other hands: the big low drum (B) and the one that answers it (M, softer m); the claps (X, lighter x); the riq
+low   = "B...|m.B.|..M."
+claps = "..x.|X...|X..."
+riq   = "x.x.|x.x.|x.x."
+feel = [0, 0, 12, 0]
+# how loud each place of the cycle is for a full stroke, in dB: measured
+accents = [0, 0, -4, 0, -2, 0, 0, 0, -1, 0, 0, 0]
+# the bass, ours: degrees of the maqam over the place grid ("," an octave lower, "'" higher, "~" slides in, "!" leans on it,
+# x a dead note, - still sounding, . silent)
+bass_light = "1! - | - - | . . | 5, - | - - | . ."
+bass_main  = "1! - | - . | x . | 5, - | - . | 7, - | 1! - | - . | x . | 4 - | - 5 | - 7,~"
+bass_full  = "1! - | - 1' | - . | 5, - | - x | 7, - | 1! - | 3 - | 4 - | 5! - | 4 3 | 2~ -"
+
+# The song on this rhythm, half a phrase in whole cycles: X where the melody leans, x a note between, o one more when it is
+# busy; F and f the short answer that fills the gap before the next phrase. Ours, laid on the strokes above.
+song_a     = "X.x.|X.X.|x.X.|X...|..F.|f.Fo"
+song_b     = "..X.|x.X.|x.X.|X...|X...|F.f."
+song_theme = "X.ox|X.X.|x.X.|X.x.|X.F.|foF."

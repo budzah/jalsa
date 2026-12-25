@@ -1,0 +1,195 @@
+# JALSA in the host simulator: the keys, the tuning controls, the lights and MIDI.
+#   python3 base/tools/build.py app --host
+#   app/build/host/jalsa_host app/tests/basic.txt app/build/host
+# Key 0 is F3 (MIDI 53): key 7 is C4, key 9 is D4, key 11 is E4, key 16 is A4.
+wait 700
+# power-on: Bayati on D with the oud, E a quarter tone low
+expect maqam 0
+expect tonic 2
+expect low 16
+expect depth -50
+expect tune 0
+expect voice 0
+expect octave 0
+expect tempo 94
+expect notes 0
+expect engine_low 16
+# the lights: the tonic's keys lit (D4 = key 9, D5 = key 21), the lowered note's keys dim (E4 = 11, E5 = 23)
+expect lit_keys 0x200200
+expect dim_keys 0x800800
+
+# a key plays a note and sends it out over USB
+key 9 down 100
+wait 60
+expect notes 1
+expect notes_out 1
+expect lit_keys 0x200200
+key 16 down 100
+wait 30
+expect notes 2
+expect lit_keys 0x210200
+key 9 up
+key 16 up
+wait 400
+expect notes 0
+expect notes_out 4
+
+# EDIT plus a key flips exactly one pitch class and makes no sound
+press EDIT
+wait 30
+expect lit_keys 0x800800
+key 11 down 100
+wait 60
+expect notes 0
+expect notes_out 4
+expect low 0
+expect engine_low 0
+expect lit_keys 0
+key 11 up
+release EDIT
+wait 30
+expect low 0
+expect dim_keys 0
+press EDIT
+key 23 down 100
+wait 40
+key 23 up
+release EDIT
+wait 30
+expect low 16
+expect engine_low 16
+expect notes 0
+
+# GLO plus a key sets the tonic, silently: Bayati on C lowers D
+press GLO
+key 7 down 100
+wait 60
+expect notes 0
+expect tonic 0
+expect low 4
+key 7 up
+release GLO
+wait 30
+expect lit_keys 0x80080
+expect dim_keys 0x200200
+expect notes_out 4
+
+# ALGORITHM picks a maqam; it is committed 400 ms after the last click
+turn ALGO 1
+wait 150
+expect pick 1
+expect maqam 0
+turn ALGO 1
+wait 150
+expect pick 2
+expect maqam 0
+turn ALGO -1
+wait 500
+expect pick 1
+expect maqam 1
+# Rast on C: E and B a quarter tone low
+expect low 0x810
+expect engine_low 0x810
+# HOME cancels a pending choice
+turn ALGO 3
+wait 100
+expect pick 4
+tap HOME
+wait 500
+expect pick 1
+expect maqam 1
+
+# PRESETS picks the voice, round the list both ways
+turn PRESET 2
+wait 40
+expect voice 2
+expect engine_voice 2
+turn PRESET -3
+wait 40
+expect voice 7
+turn PRESET 1
+wait 40
+expect voice 0
+
+# OCT- and OCT+ move the live voice; both together reset it. A key held across the change still ends its own note
+tap OCT+
+wait 30
+expect octave 1
+key 9 down 100
+wait 40
+expect notes 1
+tap OCT-
+tap OCT-
+wait 30
+expect octave -1
+key 9 up
+wait 400
+expect notes 0
+press OCT-
+wait 20
+press OCT+
+wait 20
+release OCT-
+release OCT+
+wait 30
+expect octave 0
+
+# KNOB1 is the tempo; with EDIT it is the master tune, and KNOB2 the quarter-tone depth
+turn K1 1
+wait 200
+expect tempo 95
+turn K1 3
+wait 200
+expect tempo 98
+# spun: clicks 20 ms apart move 5 each after the first, and two detents in one pass move 5 each
+turn K1 3 20
+wait 200
+expect tempo 109
+spin K1 2
+wait 200
+expect tempo 119
+press EDIT
+turn K1 -7
+wait 30
+expect tune -7
+turn K1 -60
+wait 30
+expect tune -50
+turn K2 5
+wait 30
+expect depth -55
+turn K2 40
+wait 30
+expect depth -70
+turn K2 -60
+wait 30
+expect depth -30
+release EDIT
+wait 30
+expect tempo 119
+# EDIT was used with knobs: letting it go flipped nothing
+expect low 0x810
+
+# notes from a MIDI keyboard play through the tuning
+midi 90 3C 64
+wait 60
+expect notes 1
+midi 80 3C 00
+wait 400
+expect notes 0
+midi 90 40 64
+midi 90 43 64
+wait 60
+expect notes 2
+# HOME silences stuck notes
+tap HOME
+wait 500
+expect notes 0
+
+# SELECT steps through the tapes
+turn SELECT 7
+wait 40
+expect rhythm 7
+turn SELECT 2
+wait 40
+expect rhythm 0

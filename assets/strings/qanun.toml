@@ -1,0 +1,14 @@
+# The qanun, as a plucked string
+# Measured from plucks at five pitches (262 to 444 Hz): the level and the decay of up to 29 overtones each.
+status = "measured"
+decay = 15.9          # dB a second that every overtone loses
+bright = 7.0          # ... and what is added at 1 kHz, growing with the square of the frequency
+pluck = 0.11          # struck near the bridge
+echo = 0.5
+second = 0.95         # its courses are of three strings: two stand for them, a little further apart
+spread = 3.4          # cents
+soft = 110
+damp = 9000
+length = 1100
+# the body: the level, in dB, that it gives a pluck at each frequency
+body = [[120, -8.2], [135, -8.1], [151, -8.1], [169, -8.2], [190, -8.4], [213, -8.5], [239, -8.5], [268, -6.0], [300, -4.5], [337, -8.8], [378, -9.0], [424, -9.3], [475, -9.3], [533, -9.0], [597, -5.2], [670, -6.1], [751, -6.2], [843, -6.0], [945, -5.1], [1060, -8.0], [1189, -4.5], [1333, -9.4], [1495, -10.0], [1677, -10.8], [1880, -13.5], [2109, -16.3], [2365, -17.1], [2652, -18.4], [2975, -18.8], [3336, -19.1], [3741, -17.1], [4196, -17.6], [4706, -16.7], [5277, -20.8], [5919, -21.8], [6638, -23.5], [7444, -25.5], [8348, -29.2], [9363, -32.5], [10500, -35.3]]

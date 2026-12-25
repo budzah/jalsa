@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- JALSA's cheat sheet, three A4 pages. tools/make_cheatsheet.sh prints it to docs/CHEATSHEET.pdf. -->
+<html lang="en"><head><meta charset="utf-8"><title>JALSA cheat sheet</title>
+<style>
+@font-face{font-family:Lalezar;src:url(../../assets/fonts/Lalezar-Regular.ttf)}
+@font-face{font-family:Ruqaa;src:url(../../assets/fonts/ArefRuqaa-Bold.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#efe9dd;color:#1a1814;font:10pt/1.36 "Helvetica Neue",Arial,"Liberation Sans",sans-serif}
+.side{width:210mm;height:297mm;padding:9mm 12mm 7mm;display:flex;flex-direction:column;gap:4.4mm;break-after:page;overflow:hidden}
+.side:last-child{break-after:auto;gap:5.6mm}
+h1,h2,b.k{font-family:Lalezar,sans-serif;font-weight:400}
+header{display:flex;gap:6mm;align-items:stretch}
+header .t{flex:1;display:flex;flex-direction:column;gap:1.6mm}
+h1{font-size:31pt;line-height:1;color:#e4472b}
+h1 span{font-family:Ruqaa;font-size:27pt;color:#1a1814;margin-left:3mm}
+.shots{display:flex;gap:2.5mm}.shots img{width:33mm;height:33mm;image-rendering:pixelated;border:.5mm solid #1a1814}
+h2{font-size:15pt;line-height:1.1;margin-bottom:1.6mm;border-bottom:.6mm solid #1a1814;padding-bottom:.5mm}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:7mm}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;vertical-align:top;padding:.85mm 2.5mm .85mm 0;border-bottom:.2mm solid #b9b09c}
+th{font-weight:700;border-bottom:.4mm solid #1a1814}
+b.k{display:inline-block;background:#1a1814;color:#efe9dd;border-radius:.8mm;padding:.6mm 1.5mm .1mm;font-size:9.4pt;line-height:1;vertical-align:.1mm;white-space:nowrap}
+.pages b.k{background:#e4472b;margin-right:1.4mm}.pages td:first-child{white-space:nowrap}
+.pages td.more{padding-left:3mm;font-style:italic}
+.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2mm 1.6mm}.ten span{background:#1a1814;color:#efe9dd;border-radius:.8mm;padding:.9mm 1.8mm .4mm;font-family:Lalezar;font-size:10pt;line-height:1.1}.ten i{font-style:normal;color:#f0b323;margin-right:1.4mm}
+ol{padding-left:5mm}li{margin-bottom:1mm}
+.kb{position:relative;height:36mm;margin:1mm 0 3mm;background:#1a1814;border-radius:1mm;width:188mm;margin-left:-1mm}
+.kb i{position:absolute;top:1mm;width:11.35mm;height:34mm;background:#efe9dd;border-radius:0 0 1mm 1mm;font-style:normal;display:flex;align-items:flex-end;justify-content:center;margin-left:.2mm}.kb i.b{background:#f0b323}.kb i b{font:400 13pt Lalezar;margin-bottom:.5mm}
+.kb u{position:absolute;top:1mm;width:7.6mm;height:22mm;background:#1a1814;color:#efe9dd;border-radius:0 0 1mm 1mm;text-decoration:none;display:flex;align-items:center;justify-content:center}.kb u span{writing-mode:vertical-rl;font:400 11pt/1 Lalezar;white-space:nowrap}
+.key td:first-child{width:34mm}
+footer{margin-top:auto;font-size:8.4pt;display:flex;justify-content:space-between;border-top:.4mm solid #1a1814;padding-top:1.4mm}
+footer a{color:inherit;text-decoration:none}
+</style></head><body><div class="side">
+<header><div class="t"><h1>JALSA<span lang="ar">جلسة</span></h1>
+<p>A pocket band for the music of the Arabian Gulf, on the M-VAVE FM-1. Choose a rhythm, press PLAY, and the band starts: drums, claps and bass. The melody is yours. The keys are already in an Arabic scale.</p>
+<p>For <span lang="ar">العربية</span>, hold HOME and press GLO, turn SELECT two clicks, then turn KNOB1.</p></div>
+<div class="shots"><img src="home.png" alt="The home screen"><img src="song.png" alt="The song page"></div></header>
+<section><h2>Ten tracks that can all play at once</h2><div class="ten">
+<span><i>1</i>Your keys</span><span><i>2</i>Second voice</span><span><i>3</i>Drums</span><span><i>4</i>Claps</span><span><i>5</i>Bass</span>
+<span><i>6</i>Accompaniment</span><span><i>7</i>Drone</span><span><i>8</i>Loop 1</span><span><i>9</i>Loop 2</span><span><i>10</i>Song</span></div></section>
+<div class="two"><section><h2>Your first minute</h2><ol>
+<li>Turn <b class="k">SELECT</b> to choose a rhythm, then press <b class="k">PLAY</b>.</li>
+<li>Play the keys. <b class="k">PRESETS</b> changes the instrument, and <b class="k">ALGORITHM</b> changes the scale.</li>
+<li>Press <b class="k">SEL</b> for more drums. Hold it for fewer.</li>
+<li>Tap <b class="k">ENV</b> to add a drone. Tap it again for the accompaniment.</li>
+<li>Tap <b class="k">EDIT</b> for a fill. Hold <b class="k">SEQ</b> for the ending.</li></ol></section>
+<section><h2>Knobs on the home screen</h2><table>
+<tr><td><b class="k">KNOB1</b></td><td>Tempo. Each rhythm has its own</td></tr>
+<tr><td><b class="k">KNOB2</b></td><td>Balance between you and the band</td></tr>
+<tr><td><b class="k">KNOB3</b></td><td>Clappers, from none to eight</td></tr>
+<tr><td><b class="k">KNOB4</b></td><td>Echo</td></tr>
+</table></section></div>
+<section><h2>Buttons</h2><table>
+<tr><th style="width:19mm">Button</th><th style="width:70mm">Tap it</th><th>Hold it</th></tr>
+<tr><td><b class="k">PLAY</b></td><td>Start or stop the band</td><td></td></tr>
+<tr><td><b class="k">SEL</b></td><td>More drums</td><td>Fewer drums. With F, G, A or B: mute the dum, tak, claps or bass</td></tr>
+<tr><td><b class="k">SEQ</b></td><td>Open or close the steps (page 3)</td><td>While playing: an ending. While stopped: the band waits for your first note. With a black key: a drum roll</td></tr>
+<tr><td><b class="k">ENV</b></td><td>Drone, accompaniment, both or neither</td><td></td></tr>
+<tr><td><b class="k">LFO</b></td><td>Grace note, trill, tremolo or none</td><td>With PRESETS: add a second voice under your notes</td></tr>
+<tr><td><b class="k">ARP</b></td><td>Bass on or off</td><td>Write a song, or stop it. With SELECT: try another one</td></tr>
+<tr><td><b class="k">REC</b></td><td>Record a loop, then tap again to finish. With two loops: silence both</td><td>Erase the last loop</td></tr>
+<tr><td><b class="k">EDIT</b></td><td>While playing: a fill</td><td>With a key: lower it by a quarter tone. With KNOB1 or KNOB2: tuning or quarter-tone depth. With PLAY: start with an intro</td></tr>
+<tr><td><b class="k">GLO</b></td><td>Tap in time to set the tempo</td><td>With a key: choose the tonic, the note the music comes home to</td></tr>
+<tr><td><b class="k">SAVE</b></td><td>Keep everything for next time</td><td>With a key: save a setup on that key</td></tr>
+<tr><td><b class="k">HOME</b></td><td>Close a page. Otherwise, silence everything</td><td>With a key: load its setup. With a button: open its page (page 2)</td></tr>
+<tr><td><b class="k">FX</b></td><td>Effects on or off</td><td>With KNOB1 to KNOB4: echo, room, chorus and filter</td></tr>
+<tr><td><b class="k">OCT</b></td><td>An octave down or up. Both: back to normal</td><td></td></tr>
+</table></section>
+<footer><span>JALSA by Budzah · MPL-2.0 · <a href="https://github.com/budzah/jalsa">github.com/budzah/jalsa</a></span><span>Before you install JALSA, back up anything saved on your FM-1.</span></footer></div>
+<div class="side">
+<header><div class="t"><h1>Pages</h1>
+<p>Hold <b class="k">HOME</b> and press a button to open its page. Each knob then controls one line on the screen, and the keys keep playing.</p>
+<p>Dots at the top mean there is more: turn <b class="k">SELECT</b> to move along. Those pages are in <i>italics</i> below. Tap <b class="k">HOME</b> to close.</p></div>
+<div class="shots"><img src="envelope.png" alt="The envelope page"><img src="mixer.png" alt="The mixer page"></div></header>
+<section class="pages"><table>
+<tr><th style="width:35mm">Page</th><th>KNOB1</th><th>KNOB2</th><th>KNOB3</th><th>KNOB4</th></tr>
+<tr><td><b class="k">SEL</b>Mixer</td><td>Your keys</td><td>Drums</td><td>Low drums</td><td>Bass</td></tr>
+<tr><td class=more>More levels</td><td>Claps</td><td>Backing</td><td>Drone</td><td>Song</td></tr>
+<tr><td><b class="k">ENV</b>Envelope</td><td>Attack</td><td>Decay</td><td>Sustain</td><td>Release</td></tr>
+<tr><td class=more>Motion</td><td>Glide</td><td>Bite</td><td>Vibrato depth</td><td>Vibrato speed</td></tr>
+<tr><td class=more>Bass</td><td>Sound (seven)</td><td>Tone</td><td>Line</td><td>Octave</td></tr>
+<tr><td class=more>Backing</td><td>Density</td><td>Humanize</td><td>Humanize the bass</td><td>Instrument</td></tr>
+<tr><td class=more>Drone</td><td>Sound (nine)</td><td>Filter</td><td>Motion</td><td>Notes</td></tr>
+<tr><td><b class="k">SEQ</b>Rhythm</td><td>Feel (8 is as measured)</td><td>Humanize</td><td>Variation</td><td>Fill length</td></tr>
+<tr><td><b class="k">FX</b>Effects</td><td>Echo</td><td>Echo time</td><td>Room</td><td>Chorus</td></tr>
+<tr><td class=more>More effects</td><td>Echo repeats</td><td>Room size</td><td>Room on the claps</td><td>Echo on the drums</td></tr>
+<tr><td class=more>Filter</td><td>Keep lows or highs</td><td>Resonance</td><td>All, or just the band</td><td></td></tr>
+<tr><td><b class="k">LFO</b>Sound</td><td>Brightness</td><td>Attack</td><td>Release</td><td>Ornament speed</td></tr>
+<tr><td class=more>Second voice</td><td>Instrument</td><td>Level</td><td>Octave</td><td></td></tr>
+<tr><td><b class="k">REC</b>Loops</td><td>Loop 1</td><td>Loop 2</td><td>Length in cycles</td><td>Quantize</td></tr>
+<tr><td><b class="k">ARP</b>Song</td><td>Form (how long)</td><td>Motif (its number)</td><td>Density</td><td>Variation</td></tr>
+<tr><td class=more>More song</td><td>Visit another scale</td><td>Melody instrument</td><td>Answer instrument</td><td></td></tr>
+<tr><td><b class="k">EDIT</b>Maqam</td><td>Quarter-tone depth</td><td>Tuning</td><td>Tonic</td><td></td></tr>
+<tr><td><b class="k">PLAY</b>Tape</td><td>Warmth</td><td>Wobble</td><td>Tone</td><td>Hiss</td></tr>
+<tr><td><b class="k">SAVE</b>Setups</td><td colspan="4">Shows which keys hold a setup</td></tr>
+<tr><td><b class="k">GLO</b>Settings</td><td>Own tempo per rhythm</td><td>Touch</td><td>Lights</td><td>Split keyboard</td></tr>
+<tr><td class=more>MIDI</td><td>Clock sync</td><td>MIDI channel</td><td>Send the band</td><td></td></tr>
+<tr><td class=more>Language</td><td>English or Arabic</td><td></td><td></td><td>Version</td></tr>
+</table></section>
+<section><h2>About songs</h2><p>Hold <b class="k">ARP</b> and JALSA writes a song in your rhythm and scale. Every song has a number from 1 to 99, shown as it starts. Hold <b class="k">ARP</b> and turn <b class="k">SELECT</b> to hear another. If you like one, hold <b class="k">SAVE</b> and press a key to keep it there. An endless song answers you: play three notes or more, and the next verse begins with them.</p></section>
+<section><h2>About the envelope</h2><p>Your keys, the song's melody, its answer and the accompaniment (Backing on the screen) each have an envelope of their own. The page follows whoever is playing. Tap <b class="k">ENV</b> to choose one yourself, or hold it to put that one back to normal. At 0, you hear the instrument as it is.</p></section>
+<footer><span>JALSA by Budzah · MPL-2.0 · <a href="https://github.com/budzah/jalsa">github.com/budzah/jalsa</a></span><span>Version VERSION_HERE</span></footer></div>
+<div class="side">
+<header><div class="t"><h1>The steps</h1>
+<p>Tap <b class="k">SEQ</b> to open the step sequencer. The sixteen white keys become the beat, and a light runs along them in time. The black keys choose which part you are changing, and each one flashes when its part plays.</p>
+<p>You start with a copy of the rhythm, so you can't spoil the original.</p></div>
+<div class="shots"><img src="steps.png" alt="The steps"><img src="held.png" alt="A step being held"></div></header>
+<section class="key"><h2>The keys</h2><div class="kb"><i style="left:0.00mm" class="b"><b>1</b></i><i style="left:11.75mm" class=""><b>2</b></i><i style="left:23.50mm" class=""><b>3</b></i><i style="left:35.25mm" class=""><b>4</b></i><i style="left:47.00mm" class="b"><b>5</b></i><i style="left:58.75mm" class=""><b>6</b></i><i style="left:70.50mm" class=""><b>7</b></i><i style="left:82.25mm" class=""><b>8</b></i><i style="left:94.00mm" class="b"><b>9</b></i><i style="left:105.75mm" class=""><b>10</b></i><i style="left:117.50mm" class=""><b>11</b></i><i style="left:129.25mm" class=""><b>12</b></i><i style="left:141.00mm" class="b"><b>13</b></i><i style="left:152.75mm" class=""><b>14</b></i><i style="left:164.50mm" class=""><b>15</b></i><i style="left:176.25mm" class=""><b>16</b></i><u style="left:8.15mm"><span>Dum</span></u><u style="left:19.90mm"><span>Tak</span></u><u style="left:31.65mm"><span>Ka</span></u><u style="left:55.15mm"><span>Low</span></u><u style="left:66.90mm"><span>Answer</span></u><u style="left:90.40mm"><span>Riq</span></u><u style="left:102.15mm"><span>Claps</span></u><u style="left:113.90mm"><span>Bass</span></u><u style="left:137.40mm"><span>Other 12</span></u><u style="left:149.15mm"><span>Clear</span></u><u style="left:172.65mm"><span>Mine</span></u></div>
+<table><tr><td><b class="k">Dark white key</b></td><td>Touch it to add a stroke. The harder you touch, the louder it is</td></tr>
+<tr><td><b class="k">Lit white key</b></td><td>Tap it to remove the stroke. Hold it to see its settings</td></tr>
+<tr><td><b class="k">Dum to Bass</b></td><td>Plays that part and shows its steps on the white keys</td></tr>
+<tr><td><b class="k">Other 12</b></td><td>Shows the second half of Sawt Arabi, which has 24 steps</td></tr>
+<tr><td><b class="k">Clear</b></td><td>Hold it to remove every step of the part you chose</td></tr>
+<tr><td><b class="k">Mine</b></td><td>Switches between your beat and the original. Hold it to delete yours</td></tr></table></section>
+<section class="key"><h2>Hold one step, or several, and turn a knob</h2><table><tr><th></th><th style="width:70mm">Drums and claps</th><th>Bass</th></tr>
+<tr><td><b class="k">KNOB1</b></td><td>How loud it is</td><td>Which note it plays, always in the scale</td></tr>
+<tr><td><b class="k">KNOB2</b></td><td colspan="2">How often it plays. At 50% it plays about half the time. At 1:2 it plays the first time in every two</td></tr>
+<tr><td><b class="k">KNOB3</b></td><td>How many strokes, from one to four</td><td>How long the note is</td></tr>
+<tr><td><b class="k">KNOB4</b></td><td>How late it falls</td><td>Whether it slides into the note</td></tr></table></section>
+<div class="two" style="grid-template-columns:1fr 1fr"><section><h2>Drum it in live</h2><p>Press <b class="k">PLAY</b>, then <b class="k">REC</b>, and play the black keys. Each stroke moves to the nearest step. Tap <b class="k">REC</b> again to stop recording and just play along. For a roll, hold <b class="k">SEQ</b> with a black key.</p></section>
+<section><h2>Keep your beat</h2><p>Tap <b class="k">SAVE</b>, and your beat will still be there after you switch off. You can keep one for each rhythm. Tap <b class="k">SEQ</b> to close the steps, and the keys play notes again.</p></section></div>
+<section><h2>What the lights mean</h2><table style="table-layout:fixed"><tr><td style="width:22mm"><b class="k">Bright</b></td><td>A strong stroke</td><td style="width:26mm"><b class="k">Twinkling</b></td><td>A stroke that plays only sometimes</td></tr>
+<tr><td><b class="k">Half</b></td><td>A soft stroke</td><td><b class="k">Moving</b></td><td>Where the beat is now</td></tr>
+<tr><td><b class="k">Faint</b></td><td>The start of a beat, with no stroke</td><td></td><td></td></tr></table></section>
+<footer><span>JALSA by Budzah · MPL-2.0 · <a href="https://github.com/budzah/jalsa">github.com/budzah/jalsa</a></span><span>Version VERSION_HERE</span></footer></div>
+</body></html>

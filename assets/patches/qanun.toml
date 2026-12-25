@@ -1,0 +1,6 @@
+arabic = "قانون"
+latin = "Qanun"
+draft = true
+string = "qanun"        # a plucked string: assets/strings/qanun.toml
+gain = 4.2
+pitch_env = { cents = 3, time = 40 }

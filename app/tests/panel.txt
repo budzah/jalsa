@@ -1,0 +1,879 @@
+# Every button's work, every page, and the setups.
+#   app/build/host/jalsa_host app/tests/panel.txt OUT_DIR
+master 4096
+wait 2000
+# HOME held and a button: its page. The button does nothing else, and HOME closes the page
+press HOME
+wait 40
+tap FX
+wait 60
+release HOME
+wait 80
+expect page 1
+shot page_1_fx.png
+turn SELECT 1
+wait 60
+expect leaf 1
+expect rhythm 0
+shot page_1_fx_2.png
+turn SELECT -1
+wait 60
+expect leaf 0
+press HOME
+wait 40
+tap SEL
+wait 60
+release HOME
+wait 80
+expect page 2
+shot page_2_sel.png
+turn SELECT 1
+wait 60
+expect leaf 1
+expect rhythm 0
+shot page_2_sel_2.png
+turn SELECT -1
+wait 60
+expect leaf 0
+press HOME
+wait 40
+tap SEQ
+wait 60
+release HOME
+wait 80
+expect page 3
+shot page_3_seq.png
+press HOME
+wait 40
+tap ENV
+wait 60
+release HOME
+wait 80
+expect page 4
+shot page_4_env.png
+press HOME
+wait 40
+tap LFO
+wait 60
+release HOME
+wait 80
+expect page 5
+shot page_5_lfo.png
+turn SELECT 1
+wait 60
+expect leaf 1
+expect rhythm 0
+shot page_5_lfo_2.png
+turn SELECT -1
+wait 60
+expect leaf 0
+press HOME
+wait 40
+tap REC
+wait 60
+release HOME
+wait 80
+expect page 6
+shot page_6_rec.png
+press HOME
+wait 40
+tap ARP
+wait 60
+release HOME
+wait 80
+expect page 7
+shot page_7_arp.png
+expect form 2
+turn K1 1
+wait 60
+expect form 3
+turn K1 -1
+wait 60
+turn SELECT 1
+wait 60
+turn K2 4
+wait 60
+expect singer 4
+shot page_7_arp_2.png
+turn K2 -4
+wait 60
+expect singer 0
+turn SELECT -1
+wait 60
+press HOME
+wait 40
+tap EDIT
+wait 60
+release HOME
+wait 80
+expect page 8
+shot page_8_edit.png
+press HOME
+wait 40
+tap PLAY
+wait 60
+release HOME
+wait 80
+expect page 9
+shot page_9_play.png
+press HOME
+wait 40
+tap SAVE
+wait 60
+release HOME
+wait 80
+expect page 10
+shot page_10_save.png
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 80
+expect page 11
+shot page_11_glo.png
+expect fx 1
+expect playing 0
+expect band 0
+expect ornament 0
+expect bass 1
+tap HOME
+wait 60
+expect page 0
+expect tempo 94
+# a page's knobs turn its lines, the keys still play, and the lines stop at their ends
+press HOME
+wait 40
+tap FX
+wait 40
+release HOME
+wait 60
+expect echo 4
+turn K1 3
+wait 60
+expect echo 7
+turn K1 30
+wait 60
+expect echo 15
+turn K3 -2
+wait 60
+expect room 3
+expect claps 3
+turn K4 9
+wait 60
+expect chorus 12
+expect tempo 94
+shot page_fx_turned.png
+key 9 down 100
+wait 60
+expect notes 1
+key 9 up
+tap HOME
+wait 60
+expect page 0
+turn K1 1
+wait 60
+expect tempo 95
+# FX held: the four effects by hand from the home screen; FX tapped: dry, and back
+press FX
+wait 40
+turn K1 -10
+turn K2 4
+turn K3 -4
+turn K4 2
+wait 60
+release FX
+wait 60
+expect fx 1
+expect echo 5
+expect room 7
+expect chorus 8
+expect warmth 4
+expect filter 2
+expect sticker 117
+tap FX
+wait 60
+expect fx 0
+tap FX
+wait 60
+expect fx 1
+# ENV: the drone, the accompaniment, both, nothing
+tap ENV
+wait 400
+expect band 1
+expect band_notes 2
+tap ENV
+wait 60
+expect band 2
+tap ENV
+wait 60
+expect band 3
+tap ENV
+wait 3000
+expect band 0
+expect band_notes 0
+# LFO: grace, trill, tremolo, plain; with PRESETS a second voice
+tap LFO
+wait 60
+expect ornament 1
+expect sticker 13
+tap LFO
+tap LFO
+wait 60
+expect ornament 3
+tap LFO
+wait 60
+expect ornament 0
+press LFO
+wait 40
+turn PRESET 5
+wait 40
+release LFO
+wait 60
+expect ornament 0
+expect layer 5
+expect voice 0
+key 9 down 100
+wait 100
+expect notes 1
+expect band_notes 1
+key 9 up
+press LFO
+wait 40
+turn PRESET -9
+wait 40
+release LFO
+wait 60
+expect layer 0
+# EDIT with PLAY: the intro, then the band. SEQ held: the first note starts the band
+press EDIT
+wait 40
+tap PLAY
+wait 40
+release EDIT
+wait 60
+expect playing 1
+expect sticker 78
+tap PLAY
+wait 60
+expect playing 0
+press SEQ
+wait 700
+release SEQ
+wait 60
+expect sync 1
+expect playing 0
+key 9 down 100
+wait 60
+expect playing 1
+expect sync 0
+key 9 up
+# REC: a loop with the rhythm (Khaliji, two cycles of a second at 240), then playing, silenced, erased
+tap PLAY
+wait 60
+turn SELECT 7
+wait 60
+expect tempo 165
+turn K1 75
+wait 60
+expect tempo 240
+tap PLAY
+wait 200
+tap REC
+wait 60
+expect loop1 1
+wait 900
+expect loop1 2
+key 9 down 100
+wait 200
+key 9 up
+shot loop_rec.png
+wait 2000
+expect loop1 3
+wait 2100
+expect playing 1
+tap REC
+wait 60
+expect loop2 1
+tap REC
+wait 60
+expect loop2 0
+expect loop1 3
+press REC
+wait 800
+release REC
+wait 60
+expect loop1 0
+tap PLAY
+wait 60
+expect playing 0
+# ARP with SELECT while nothing plays: from the number the page holds, one on or one back; and the number stays to be read before the
+# part's name takes its place
+press HOME
+wait 40
+tap ARP
+wait 60
+release HOME
+wait 60
+turn K2 42
+wait 60
+expect motif 42
+tap HOME
+wait 60
+press ARP
+wait 60
+turn SELECT 1
+wait 60
+release ARP
+wait 60
+expect motif 43
+expect song_no 43
+expect sticker 33
+expect sticker_val 43
+wait 900
+expect song 5
+expect sticker 33
+expect sticker_val 43
+wait 400
+expect sticker_val 78
+press ARP
+wait 700
+release ARP
+wait 60
+expect song 0
+press ARP
+wait 60
+turn SELECT -2
+wait 60
+release ARP
+wait 60
+expect motif 41
+expect song_no 41
+press ARP
+wait 700
+release ARP
+wait 60
+tap PLAY
+wait 60
+expect playing 0
+press HOME
+wait 40
+tap ARP
+wait 60
+release HOME
+wait 60
+turn K2 -41
+wait 60
+expect motif 0
+tap HOME
+wait 1300
+# ARP held: a song, with an intro; held again: it stops and the rhythm goes on
+press ARP
+wait 700
+release ARP
+wait 60
+expect playing 1
+expect bass 1
+wait 1200
+expect song 5
+expect sticker 33
+expect sticker_val 78
+shot song.png
+# ARP with SELECT: another song, the number after it, from the next phrase on; the rhythm stays, and letting ARP go ends nothing
+press ARP
+wait 60
+turn SELECT 1
+wait 60
+expect sticker 33
+expect song_step 1
+release ARP
+wait 60
+expect song 5
+expect rhythm 7
+# kept on a key while it plays, the song is kept with it
+press SAVE
+wait 40
+key 20 down 100
+wait 40
+key 20 up
+release SAVE
+wait 60
+expect song_kept 1
+press ARP
+wait 700
+release ARP
+wait 60
+expect song 0
+expect playing 1
+tap PLAY
+wait 60
+# SAVE with a key keeps everything on it, HOME with the key brings it back
+turn PRESET 2
+turn ALGO 3
+wait 500
+tap ENV
+wait 60
+expect voice 2
+expect maqam 3
+expect band 1
+press SAVE
+wait 40
+key 4 down 100
+wait 40
+key 4 up
+release SAVE
+wait 60
+expect notes 0
+expect setups 1048592
+turn PRESET 3
+turn ALGO 1
+turn SELECT 3
+turn K1 -20
+wait 500
+tap ENV
+wait 60
+expect voice 5
+expect rhythm 1
+press HOME
+wait 40
+key 4 down 100
+wait 40
+key 4 up
+release HOME
+wait 60
+expect notes 0
+expect voice 2
+expect maqam 3
+expect rhythm 7
+expect tempo 240
+expect band 1
+press HOME
+wait 40
+key 5 down 100
+wait 40
+expect sticker 20
+expect sticker_val 81
+key 5 up
+release HOME
+wait 60
+expect voice 2
+press HOME
+wait 40
+tap SAVE
+wait 60
+release HOME
+wait 60
+shot page_setups_one.png
+tap HOME
+wait 60
+expect page 0
+tap SAVE
+wait 60
+expect sticker 19
+# what SAVE kept is there after the power has been off, and so are the keys' setups
+turn PRESET 1
+wait 60
+expect voice 3
+reboot
+wait 2200
+expect voice 2
+expect maqam 3
+expect rhythm 7
+expect band 1
+expect setups 1048592
+# one tempo for every tape (the Global page), and two setups: a recall that is called off by another leaves nothing behind
+reboot
+wait 2200
+turn SELECT 2
+wait 60
+expect rhythm 0
+press HOME
+wait 40
+tap GLO
+wait 40
+release HOME
+wait 60
+expect page 11
+turn K1 -1
+wait 60
+tap HOME
+wait 60
+turn K1 -300
+wait 60
+expect tempo 40
+turn K1 70
+wait 60
+expect tempo 110
+press SAVE
+wait 40
+key 6 down 100
+wait 40
+key 6 up
+release SAVE
+wait 60
+turn SELECT 7
+turn K1 40
+wait 60
+expect tempo 150
+press SAVE
+wait 40
+key 8 down 100
+wait 40
+key 8 up
+release SAVE
+wait 60
+press HOME
+wait 40
+key 6 down 100
+wait 40
+key 6 up
+release HOME
+wait 60
+expect rhythm 0
+expect tempo 110
+tap PLAY
+wait 300
+press HOME
+wait 40
+key 8 down 100
+wait 40
+key 8 up
+release HOME
+wait 40
+expect rhythm 7
+expect rhythm_now 0
+press HOME
+wait 40
+key 6 down 100
+wait 40
+key 6 up
+release HOME
+wait 40
+expect rhythm 0
+expect rhythm_now 0
+expect tempo 110
+turn SELECT 1
+wait 2500
+expect rhythm_now 1
+expect tempo 110
+# and the one that is not called off brings its own
+press HOME
+wait 40
+key 8 down 100
+wait 40
+key 8 up
+release HOME
+wait 3000
+expect rhythm_now 7
+expect tempo 150
+tap PLAY
+wait 60
+expect playing 0
+# the mixer's first line is the player's own keys; the Band page begins with the bass's sound
+press HOME
+wait 40
+tap SEL
+wait 60
+release HOME
+wait 60
+turn K1 -20
+key 9 down 100
+wait 200
+expect notes 1
+key 9 up
+shot page_mixer.png
+turn K1 12
+press HOME
+wait 40
+tap ENV
+wait 60
+release HOME
+wait 60
+turn SELECT 2
+wait 60
+expect leaf 2
+turn K1 2
+wait 60
+shot page_band.png
+tap HOME
+wait 60
+expect page 0
+# ... and it opens where it was left. Its first two leaves are a role's envelope and motion: ENV goes round the four, each keeps its
+# own, ENV held gives one back to its instrument and leaves the others
+press HOME
+wait 40
+tap ENV
+wait 60
+release HOME
+wait 60
+expect leaf 2
+turn SELECT -2
+wait 60
+expect leaf 0
+expect role 0
+expect band 1
+turn PRESET -2
+wait 60
+expect voice 0
+turn K1 3
+turn K2 -2
+turn K4 5
+turn K3 4
+wait 60
+expect shape_0 3
+expect shape_1 -2
+expect shape_2 0
+expect shape_3 5
+shot envelope_keys_oud.png
+tap ENV
+wait 60
+expect role 1
+expect band 1
+turn K3 -4
+turn K1 6
+wait 60
+expect shape_8 6
+expect shape_9 0
+turn SELECT 1
+wait 60
+turn K1 4
+turn K3 5
+turn K4 -3
+wait 60
+expect shape_12 4
+expect shape_14 5
+expect shape_15 -3
+shot motion_melody.png
+tap ENV
+tap ENV
+wait 60
+expect role 3
+tap ENV
+wait 60
+expect role 0
+expect shape_0 3
+expect shape_3 5
+turn PRESET 3
+wait 60
+turn SELECT -1
+wait 60
+turn K3 -4
+wait 60
+expect shape_2 -4
+key 9 down 100
+wait 400
+shot envelope_keys_violin.png
+expect light 1
+key 9 up
+wait 6000
+expect light 0
+press ENV
+wait 800
+release ENV
+wait 60
+expect band 1
+expect role 0
+expect shape_0 0
+expect shape_2 0
+expect shape_3 0
+expect shape_8 6
+expect shape_12 4
+# kept with a setup, and through power-off (the sets of the roles)
+press SAVE
+wait 40
+key 11 down 100
+wait 40
+key 11 up
+release SAVE
+wait 60
+tap ENV
+wait 60
+press ENV
+wait 800
+release ENV
+wait 60
+expect shape_8 0
+press HOME
+wait 40
+key 11 down 100
+wait 40
+key 11 up
+release HOME
+wait 100
+expect shape_8 6
+expect shape_15 -3
+turn PRESET -1
+wait 60
+tap HOME
+wait 60
+expect page 0
+# a tap of ENV is the band's again with the page closed, and on its other leaves
+tap ENV
+wait 60
+expect band 2
+tap ENV
+tap ENV
+tap ENV
+wait 60
+expect band 1
+# In a song the envelope's page is on whoever has the turn, and its light moves; a knob turns what is heard, and holds the page for three
+# seconds; your own keys bring it to yourself; ENV chooses, and then it stays
+press ARP
+wait 700
+release ARP
+wait 100
+press HOME
+wait 40
+tap ENV
+wait 60
+release HOME
+wait 200
+expect leaf 0
+wait 3000
+expect song 5
+expect role 2
+expect lights_seen 1
+wait 8000
+expect song 1
+expect role 1
+expect lights_seen 1
+# a key that starts no note, with SAVE, EDIT, GLO, SEL or HOME held, leaves the page where it is, and the knob after it turns the song's
+press EDIT
+wait 40
+key 20 down 100
+wait 200
+expect role_is_the_songs 1
+key 20 up
+wait 40
+key 20 down 100
+wait 40
+key 20 up
+release EDIT
+wait 200
+expect role_is_the_songs 1
+press SEL
+wait 40
+key 4 down 100
+wait 200
+expect role_is_the_songs 1
+key 4 up
+wait 40
+key 4 down 100
+wait 40
+key 4 up
+release SEL
+wait 200
+expect role_is_the_songs 1
+press GLO
+wait 40
+key 9 down 100
+wait 200
+expect role_is_the_songs 1
+key 9 up
+release GLO
+wait 200
+expect role_is_the_songs 1
+press SAVE
+wait 40
+key 13 down 100
+wait 200
+expect role_is_the_songs 1
+key 13 up
+release SAVE
+wait 200
+expect role 1
+turn K1 -2
+wait 60
+expect shape_8 4
+expect shape_0 0
+key 9 down 100
+wait 300
+expect role 1
+key 9 up
+wait 3000
+key 9 down 100
+wait 300
+expect role 0
+key 9 up
+wait 6000
+expect role_is_the_songs 1
+# a note from a keyboard outside is yours as well
+midi 90 3E 64
+wait 300
+expect role 0
+midi 80 3E 00
+wait 6000
+expect role_is_the_songs 1
+tap ENV
+wait 60
+tap ENV
+wait 60
+tap ENV
+wait 60
+expect role_is_the_songs 0
+wait 6000
+expect role_fixed 1
+tap HOME
+wait 60
+expect role_fixed 0
+press ARP
+wait 700
+release ARP
+wait 100
+expect song 0
+tap PLAY
+wait 1500
+expect playing 0
+# the language: English to begin with; the Settings page's second leaf changes it; it is the instrument's, not a setup's
+expect language 0
+press SAVE
+wait 40
+key 12 down 100
+wait 40
+key 12 up
+release SAVE
+wait 60
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 60
+turn SELECT 2
+wait 60
+expect leaf 2
+expect language 0
+turn K1 1
+wait 60
+expect language 1
+shot language_arabic.png
+wait 900
+tap HOME
+wait 60
+press HOME
+wait 40
+key 12 down 100
+wait 40
+key 12 up
+release HOME
+wait 60
+expect language 1
+reboot
+wait 2200
+expect language 1
+press HOME
+wait 40
+tap GLO
+wait 60
+release HOME
+wait 60
+turn SELECT 2
+wait 60
+turn K1 -1
+wait 60
+expect language 0
+shot language_english.png
+wait 900
+reboot
+wait 2200
+expect language 0

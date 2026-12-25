@@ -1,0 +1,256 @@
+# The home screen on each of the tapes, written as PNG files (tools/contact_sheet.py joins
+# them), and the two scenes at each intensity and each step of the claps (scene_ID_hHEAT_cCLAPS.png), which
+# tools/scene_check.py compares with the drawing.
+#   app/build/host/jalsa_host app/tests/screens.txt OUT_DIR
+# the power-on card first: it gives way after a second and a half
+splashshot boot_card.png
+wait 600
+expect boot 1
+shot boot_held.png
+wait 1100
+expect boot 0
+expect rhythm 0
+shot tape_1_samri.png
+turn SELECT 1
+wait 60
+shot tape_2_khobeiti.png
+turn SELECT 1
+wait 60
+shot tape_3_dosari.png
+turn SELECT 1
+wait 60
+shot tape_4_rumba.png
+turn SELECT 1
+wait 60
+shot tape_5_sawt_arabi.png
+turn SELECT 1
+wait 60
+shot tape_6_sawt_shami.png
+turn SELECT 1
+wait 60
+shot tape_7_adani.png
+turn SELECT 1
+wait 60
+expect rhythm 7
+shot tape_8_khaliji.png
+
+# Khaliji's beach: SEL steps the intensity up, KNOB3 seats the clappers
+expect heat 1
+expect claps 3
+shot scene_khaliji_h1_c3.png
+tap SEL
+wait 60
+expect heat 2
+shot scene_khaliji_h2_c3.png
+tap SEL
+wait 60
+expect heat 2
+turn K3 1
+wait 60
+expect claps 4
+shot scene_khaliji_h2_c4.png
+turn K3 3
+wait 60
+expect claps 4
+# SEL held alone steps down, once for each hold, and its release then does nothing
+press SEL
+wait 700
+expect heat 1
+wait 700
+expect heat 1
+release SEL
+wait 60
+expect heat 1
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn K3 -2
+wait 300
+expect claps 2
+shot scene_khaliji_h0_c2.png
+turn K3 -1
+wait 300
+shot scene_khaliji_h0_c1.png
+turn K3 -3
+wait 300
+expect claps 0
+shot scene_khaliji_h0_c0.png
+# Samri's mountain and its fire
+turn SELECT 2
+wait 60
+expect rhythm 0
+shot scene_samri_h0_c0.png
+tap SEL
+turn K3 1
+wait 300
+shot scene_samri_h1_c1.png
+turn K3 2
+wait 300
+shot scene_samri_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+expect claps 4
+shot scene_samri_h2_c4.png
+# the other six tapes: their places, their light and their people, at Light, Main and Full
+turn K3 -4
+tap SEL
+wait 60
+press SEL
+wait 700
+release SEL
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn K3 3
+turn SELECT 1
+wait 300
+expect rhythm 1
+shot scene_khobeiti_h0_c3.png
+tap SEL
+wait 300
+shot scene_khobeiti_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_khobeiti_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn SELECT 1
+wait 300
+expect rhythm 2
+shot scene_dosari_h0_c3.png
+tap SEL
+wait 300
+shot scene_dosari_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_dosari_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn SELECT 1
+wait 300
+expect rhythm 3
+shot scene_rumba_h0_c3.png
+tap SEL
+wait 300
+shot scene_rumba_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_rumba_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn SELECT 1
+wait 300
+expect rhythm 4
+shot scene_sawt_arabi_h0_c3.png
+tap SEL
+wait 300
+shot scene_sawt_arabi_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_sawt_arabi_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn SELECT 1
+wait 300
+expect rhythm 5
+shot scene_sawt_shami_h0_c3.png
+tap SEL
+wait 300
+shot scene_sawt_shami_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_sawt_shami_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+turn SELECT 1
+wait 300
+expect rhythm 6
+shot scene_adani_h0_c3.png
+tap SEL
+wait 300
+shot scene_adani_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_adani_h2_c4.png
+turn K3 -1
+press SEL
+wait 700
+release SEL
+wait 60
+press SEL
+wait 700
+release SEL
+wait 60
+expect heat 0
+# the ninth: Dag Alzeer
+turn SELECT 2
+wait 300
+expect rhythm 8
+expect tempo 134
+shot scene_dag_alzeer_h0_c3.png
+tap SEL
+wait 300
+shot scene_dag_alzeer_h1_c3.png
+tap SEL
+turn K3 1
+wait 300
+expect heat 2
+shot scene_dag_alzeer_h2_c4.png

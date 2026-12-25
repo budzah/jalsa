@@ -1,0 +1,619 @@
+# The eight voices, each playing maqam Bayati on D up and down, written as WAV files to listen to.
+#   app/build/host/jalsa_host app/tests/voices.txt OUT_DIR
+# Not a pass/fail test of taste: it checks only that every voice sounds and stays under the limiter's ceiling.
+master 4096
+wait 600
+# oud
+peakreset
+wav voice_1_oud.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# qanun
+peakreset
+wav voice_2_qanun.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# ney
+peakreset
+wav voice_3_ney.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# kaman
+peakreset
+wav voice_4_kaman.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# strings
+peakreset
+wav voice_5_strings.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# rababa
+peakreset
+wav voice_6_rababa.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# bell
+peakreset
+wav voice_7_bell.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4
+turn PRESET 1
+wait 60
+# organ
+peakreset
+wav voice_8_organ.wav
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 21 down 96
+wait 230
+key 21 up
+wait 40
+key 19 down 96
+wait 230
+key 19 up
+wait 40
+key 17 down 96
+wait 230
+key 17 up
+wait 40
+key 16 down 96
+wait 230
+key 16 up
+wait 40
+key 14 down 96
+wait 230
+key 14 up
+wait 40
+key 12 down 96
+wait 230
+key 12 up
+wait 40
+key 11 down 96
+wait 230
+key 11 up
+wait 40
+key 9 down 96
+wait 230
+key 9 up
+wait 40
+key 9 down 110
+key 16 down 110
+key 21 down 110
+wait 900
+key 9 up
+key 16 up
+key 21 up
+wait 900
+wavstop
+expect peak_db_min -30
+expect peak_db_max -1
+expect notes <4

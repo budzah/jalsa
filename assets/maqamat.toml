@@ -1,0 +1,84 @@
+# The maqam table. One entry per maqam, in list order.
+# Append new maqamat at the end: a saved setup stores its maqam by index.
+#
+#   semitones  the seven notes, counted in semitones from the tonic
+#   lowered    which of those positions sound a quarter tone low (the depth is a control, -50 cents by default)
+#   cents      optional: an exact value in cents for one lowered position, when one maqam wants its own depth
+#              example:  cents = { 2 = -45 }
+
+[[maqam]]
+id = "bayati"
+arabic = "بياتي"
+latin = "Bayati"
+semitones = [0, 2, 3, 5, 7, 8, 10]
+lowered = [2]
+
+[[maqam]]
+id = "rast"
+arabic = "راست"
+latin = "Rast"
+semitones = [0, 2, 4, 5, 7, 9, 11]
+lowered = [4, 11]
+
+[[maqam]]
+id = "hijaz"
+arabic = "حجاز"
+latin = "Hijaz"
+semitones = [0, 1, 4, 5, 7, 8, 10]
+lowered = []
+
+[[maqam]]
+id = "kurd"
+arabic = "كرد"
+latin = "Kurd"
+semitones = [0, 1, 3, 5, 7, 8, 10]
+lowered = []
+
+[[maqam]]
+id = "nahawand"
+arabic = "نهاوند"
+latin = "Nahawand"
+semitones = [0, 2, 3, 5, 7, 8, 10]
+lowered = []
+
+[[maqam]]
+id = "ajam"
+arabic = "عجم"
+latin = "Ajam"
+semitones = [0, 2, 4, 5, 7, 9, 11]
+lowered = []
+
+[[maqam]]
+id = "saba"
+arabic = "صبا"
+latin = "Saba"
+semitones = [0, 2, 3, 4, 7, 8, 10]
+lowered = [2]
+
+[[maqam]]
+id = "hijazkar"
+arabic = "حجاز كار"
+latin = "Hijazkar"
+semitones = [0, 1, 4, 5, 7, 8, 11]
+lowered = []
+
+[[maqam]]
+id = "bayati_shuri"
+arabic = "بياتي شوري"
+latin = "Bayati Shuri"
+semitones = [0, 2, 3, 5, 6, 9, 10]
+lowered = [2]
+
+[[maqam]]
+id = "sikah"
+arabic = "سيكاه"
+latin = "Sikah"
+semitones = [0, 1, 3, 5, 7, 8, 10]
+lowered = [0, 7]
+
+[[maqam]]
+id = "huzam"
+arabic = "هزام"
+latin = "Huzam"
+semitones = [0, 1, 3, 4, 7, 8, 10]
+lowered = [0]

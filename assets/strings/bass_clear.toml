@@ -1,0 +1,12 @@
+# An electric bass: a new string played near the bridge. Not measured: no recording of one was free to measure. It is set by
+# reasoning and by what a small speaker can give. The deep bass is this string under a soft finger (engine/rhythm.c).
+decay = 5.5
+bright = 3.6
+pluck = 0.10
+echo = 0.7
+second = 0.0
+spread = 0.0
+soft = 480
+damp = 26000
+length = 500
+body = [[40, -10], [80, -5], [160, 0], [320, 0], [640, 0], [1000, 0], [1600, -2], [2600, -6], [4000, -12], [8000, -32]]

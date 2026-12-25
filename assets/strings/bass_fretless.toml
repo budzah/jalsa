@@ -1,0 +1,13 @@
+# A fretless electric bass. Not measured: set by reasoning. The finger pulls it further from the bridge, so it starts
+# softer; the wood sings between 400 and 1,000 Hz and the note blooms after the pluck. Its slides and the finger's slow
+# sway are in the engine (rhythm.c).
+decay = 6.0
+bright = 4.6
+pluck = 0.19
+echo = 0.7
+second = 0.0
+spread = 0.0
+soft = 300
+damp = 26000
+length = 500
+body = [[40, -10], [80, -5], [160, -1], [320, 0], [640, 2], [1000, -1], [1600, -8], [2600, -17], [4000, -28], [8000, -48]]

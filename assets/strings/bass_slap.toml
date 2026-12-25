@@ -1,0 +1,12 @@
+# An electric bass struck with the thumb and pulled. Not measured: set by reasoning. Its middle is hollow, its attack is
+# bright, and it dies sooner.
+decay = 9.0
+bright = 3.0
+pluck = 0.055
+echo = 0.9
+second = 0.0
+spread = 0.0
+soft = 760
+damp = 34000
+length = 500
+body = [[40, -6], [80, 0], [160, 0], [320, -6], [640, -7], [1000, -3], [1600, 1], [2600, 2], [4000, 0], [8000, -12]]

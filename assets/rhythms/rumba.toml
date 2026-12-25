@@ -1,0 +1,31 @@
+# Gulf rumba
+status = "measured"
+source = """Measured on twelve recordings in 4/4 (70, 117 to 152), which agree: the big drum on 1 and on the last quaver, the second drum on the quaver
+after 1 and on 6 and 7, the loud tak on the and of two, claps and jingles on the beats."""
+ours = "the light strokes of the full line"
+note = ""
+pulses = 4
+steps = 4
+beat = 4            # places in a counted beat: `tempo` counts these
+tempo = 138
+kit = "tabla"
+light = "D...|..T.|....|..D."
+main  = "D.t.|t.T.|k.t.|t.D."
+full  = "Dkt.|tkTk|kkt.|tkDk"
+# the other hands: the big low drum (B) and the one that answers it (M, softer m); the claps (X, lighter x); the riq
+low   = "B.m.|....|..M.|M.B."
+claps = "x...|X.x.|X...|X..."
+riq   = "x.x.|x.x.|x.x.|x.x."
+# how loud each place of the cycle is for a full stroke, in dB: measured: the full strokes are alike
+accents = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+# the bass, ours: degrees of the maqam over the place grid ("," an octave lower, "'" higher, "~" slides in, "!" leans on it,
+# x a dead note, - still sounding, . silent)
+bass_light = "1! - - - | . . . . | . . . . | 5, - 1 -"
+bass_main  = "1! - - . | . . . . | . . 5, - | 5, - 1! - | - - . . | . . x . | . . 4 - | 5 - 7,~ -"
+bass_full  = "1! - - x | . 1' . . | . x 5, - | 5 - 1! - | - - 3 - | . . 4 x | . . 5 - | 4 - 2~ -"
+
+# The song on this rhythm, half a phrase in whole cycles: X where the melody leans, x a note between, o one more when it is
+# busy; F and f the short answer that fills the gap before the next phrase. Ours, laid on the strokes above.
+song_a     = "X...x.x.X...x.X.|X.....F.F.f.F.f."
+song_b     = "..X.x.X...X.x.X.|X.......F.f.F.f."
+song_theme = "X.x.X...X.x.x.X.|X...x.X.F.f.F.f."

@@ -1,0 +1,65 @@
+# The buttons' lights: a tap is seen after the finger has gone, what is on stays lit, PLAY goes green.
+#   app/build/host/jalsa_host app/tests/lights.txt OUT_DIR
+wait 2000
+# at rest the bass's button is lit (ARP, bit 8) and the effects' (FX, bit 0); every other one glows
+expect lit_buttons 257
+leds
+tap EDIT
+wait 60
+expect lit_buttons 273
+wait 300
+expect lit_buttons 257
+tap FX
+wait 400
+expect lit_buttons 256
+tap PLAY
+wait 400
+expect lit_buttons 1280
+leds
+tap ARP
+wait 400
+expect lit_buttons 1024
+tap PLAY
+wait 400
+expect lit_buttons 0
+# a tap is seen whatever millisecond it falls on: eight taps, a millisecond further along each time
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
+tap EDIT
+wait 120
+expect lit_buttons 16
+wait 281
+expect lit_buttons 0
