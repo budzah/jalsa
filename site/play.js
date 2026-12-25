@@ -20,8 +20,47 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     for (let i = 0; i < Math.abs(n); i++) { turn(knobs[label], Math.sign(n)); await sleep(70); }
   }
   const playing = () => !!buttons.PLAY.wasLit;            // PLAY's own light says whether the band plays
-  // the language is kept by the FM-1 itself; what it was last set to here is kept beside it, for the next visit
-  const arabic = () => { try { return !!localStorage.getItem(STORE_KEY) && !!prefs.arabic; } catch { return false; } };
+
+  // What the FM-1's screen shows, read from its own picture (app/ui/pages.c draws it): a page has a coloured strip over an ink
+  // line, and the steps, which have the strip too, are dark under it. A page of more than one leaf has a dot for each, the one
+  // that shows filled: on the right in English, on the left in Arabic. A page opens on the leaf where it was left, by the
+  // panel as well as by a card, so a card looks and never counts on where it was.
+  const px = (x, y) => lctx.getImageData(x, y, 1, 1).data, light = (x, y) => { const c = px(x, y); return c[0] + c[1] + c[2] > 640; };
+  const ink = (x, y) => { const c = px(x, y); return c[0] + c[1] + c[2] < 90; };
+  const pageOpen = () => { for (let x = 0; x < 240; x += 3) if (!ink(x, 43)) return false; return !ink(1, 41) && !ink(1, 60); };
+  function leafOf(n) {                                     // { leaf, arabic } of the open page of n leaves, or null
+    if (!pageOpen()) return null;
+    for (const arabic of [false, true]) {
+      const x0 = arabic ? 14 : 240 - 14 * n, at = [...Array(n).keys()].map((i) => x0 + 14 * i);
+      if (!at.every((x) => light(x - 4, 33) && light(x + 4, 33))) continue;
+      const full = at.map((x) => light(x, 33));
+      if (full.filter(Boolean).length === 1) return { leaf: full.indexOf(true), arabic };
+    }
+    return null;
+  }
+  async function until(f, ms = 900) {
+    for (const end = performance.now() + ms; ; await sleep(20)) { const v = f(); if (v || performance.now() > end) return v; }
+  }
+  // no page open, and nothing held down from before (a Shift-click): SELECT turns the rhythms again and not a page's leaves
+  async function home() {
+    if (latched || keyLatched) { latched = keyLatched = 0; syncButtons(); syncKeys(); await sleep(60); }
+    if (pageOpen()) { await press("HOME"); await until(() => !pageOpen()); }
+  }
+  async function language() {
+    const LEAVES = 3, LANGUAGE = 2;                        // the Settings page: three leaves, the language on the last, KNOB1
+    holdDown("cardHOME", "btn", buttons.HOME.bit); show(buttons.HOME); await sleep(80);
+    await press("GLO"); letGo("cardHOME");
+    const was = await until(() => leafOf(LEAVES));
+    if (!was) { await home(); return false; }
+    await knob("SELECT", LANGUAGE - was.leaf);
+    const there = await until(() => { const s = leafOf(LEAVES); return s && s.leaf === LANGUAGE && s; });
+    if (there) await knob("KNOB1", there.arabic ? -1 : 1);
+    const done = there && await until(() => { const s = leafOf(LEAVES); return s && s.arabic !== there.arabic; });
+    await sleep(500);
+    if (there) { await knob("SELECT", was.leaf - LANGUAGE); await until(() => (leafOf(LEAVES) || {}).leaf === was.leaf); }   // the leaf it was on
+    await home();
+    return !!done;
+  }
   const DO = {
     async play() { const was = playing(); await press("PLAY"); return was ? "The band has stopped." : "The band is playing. Try the keys, or ask for a song."; },
     async song() { await press("ARP", 750); return "JALSA is writing a song. It lasts a few minutes. Press it again to stop it, or play along."; },
@@ -33,12 +72,8 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     async drone() { await press("ENV"); return "The drone, then the accompaniment, then both, then neither."; },
     async steps() { await press("SEQ"); return "The white keys are now the steps of the beat. Touch one to add or remove a stroke. Press this again to go back."; },
     async language() {
-      holdDown("cardHOME", "btn", buttons.HOME.bit); show(buttons.HOME); await sleep(80);
-      await press("GLO"); letGo("cardHOME"); await sleep(120);
-      await knob("SELECT", 2); await sleep(120); await knob("KNOB1", arabic() ? -1 : 1);
-      prefs.arabic = !arabic(); savePrefs();
-      await sleep(600); await knob("SELECT", -2); await press("HOME");                        // the page is left on its first leaf, as it was
-      return "The screen has changed language. On the FM-1, you will find this on the Settings page.";
+      return await language() ? "The screen has changed language. On the FM-1, you will find this on the Settings page."
+        : "The language did not change. Hold HOME and press GLO to open Settings, and look for it there.";
     },
   };
   let busy = false;
@@ -46,7 +81,7 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     if (busy || b.disabled) return;
     busy = true;
     b.classList.add("down");
-    try { now.textContent = await DO[b.dataset.do](); } finally { b.classList.remove("down"); busy = false; }
+    try { await home(); now.textContent = await DO[b.dataset.do](); } finally { b.classList.remove("down"); busy = false; }
     if (e.detail) knobs.SELECT.hit.focus({ preventScroll: true });      // a mouse or a finger: the letter keys play again
   });
   const start = document.querySelector('[data-do="play"] b');

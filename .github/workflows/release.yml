@@ -38,8 +38,14 @@ jobs:
           [[ "$version" =~ ^[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]{1,2})?(-[A-Za-z0-9]+)?$ ]]
           flags=(--prerelease=false)
           if [[ "$version" == *-* ]]; then flags=(--prerelease --latest=false); fi
-          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
-            [[ "$draft" == true ]] || { echo 'Refusing to rebuild a public release'; exit 1; }
+          if state=$(gh release view "$GITHUB_REF_NAME" --json isDraft,assets --jq '"\(.isDraft) \(.assets | length)"'); then
+            # a release made on GitHub's website is public before it has a file: back to a draft until the build is verified.
+            # One that is public with files is never rebuilt
+            case "$state" in
+              true*) ;;
+              "false 0") gh release edit "$GITHUB_REF_NAME" --draft=true "${flags[@]}" ;;
+              *) echo 'Refusing to rebuild a public release'; exit 1 ;;
+            esac
           else
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
               --title "$TITLE $version" --generate-notes "${flags[@]}"
