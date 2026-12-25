@@ -8,6 +8,7 @@ usb_serial = true              # a serial number of its own (and app.h's mark in
 o2 = ["engine/engine.c"]       # the sound engine, compiled on its own at -O2
 gen = ["../tools/gen_data.py", "../tools/lettering.py", "../tools/scenes.py"]   # assets/ -> app/data/ before every build
 words = "words.tsv"
+emu = ["midi"]                 # the browser version plays from a MIDI keyboard, and out to other instruments
 ble = false                    # no Bluetooth in this release
 # the site and firmware.json, for firmware hubs
 tagline = "a pocket band for Khaleeji music: nine rhythms, ten tracks and Arabic scales"

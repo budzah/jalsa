@@ -104,6 +104,32 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
   shortcuts.addEventListener("change", letters);
   letters();
 
+  // MIDI: the base's own part (base/web/emu/parts/midi.js) puts its button and its two lists into the bar when the FM-1 is
+  // switched on. Here it gets a plainer name and the first place, and a keyboard that is there is chosen by itself
+  const noMidi = !navigator.requestMIDIAccess;
+  document.querySelector(noMidi ? ".has-midi" : ".no-midi").remove();
+  function midiBox(box) {
+    if (noMidi) { box.remove(); return; }
+    const [ask, pick] = box.children, [input] = pick.querySelectorAll("select");
+    ask.textContent = "Connect a MIDI keyboard";
+    document.querySelector(".bar").prepend(box);
+    const said = (s) => { now.textContent = s; };
+    function look() {
+      if (pick.hidden) return;
+      const ports = [...input.options].map((o) => o.value).filter(Boolean);
+      const real = ports.filter((n) => !/through|virtual|iac/i.test(n));
+      if (!input.value && !chosen && real.length) { input.value = real[0]; input.dispatchEvent(new Event("change")); }
+      const s = input.value ? `${input.value} is connected. Play it.` : ports.length ? "Choose your keyboard under MIDI in." : "No MIDI keyboard found. Plug one in, and it will appear here.";
+      if (s !== last) { last = s; said(s); }
+    }
+    let chosen = false, last = "";
+    input.addEventListener("change", (e) => { if (e.isTrusted) chosen = true; look(); });
+    new MutationObserver(look).observe(pick, { attributes: true, childList: true, subtree: true });
+    look();
+  }
+  new MutationObserver((_, o) => { const box = document.querySelector(".bar .midi"); if (box) { o.disconnect(); midiBox(box); } })
+    .observe(document.querySelector(".bar"), { childList: true });
+
   // the cards wait for the switch
   new MutationObserver(() => {
     if (controls.inert) return;
