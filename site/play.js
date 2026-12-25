@@ -129,15 +129,27 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
   for (const c of [...Object.values(buttons), ...keys]) fade.observe(c.g, { attributes: true, attributeFilter: ["class"], attributeOldValue: true });
 
   // the notes of a MIDI keyboard on the panel's keys, F3 to G5; a note beyond them on the same note an octave nearer
-  const LOW = 53, sounding = new Map();
-  function midiKey(d) {
-    const kind = d[0] & 0xf0, id = d[0] & 0x0f | d[1] << 4;
-    if (kind === 0xb0 && (d[1] === 120 || d[1] === 123)) sounding.clear();
-    else if (kind === 0x90 && d[2]) { let n = d[1]; while (n < LOW) n += 12; while (n >= LOW + keys.length) n -= 12; sounding.set(id, n - LOW); }
-    else if (kind === 0x80 || kind === 0x90) sounding.delete(id);
-    else return;
+  const LOW = 53, sounding = new Map();                    // channel | note << 4: the panel's key
+  function showMidiKeys() {
     const on = new Set(sounding.values());
     keys.forEach((k, i) => k.g.classList.toggle("played", on.has(i)));
+  }
+  function noMidiKeys() { sounding.clear(); showMidiKeys(); }   // another input, or none: nothing it held is held any more
+  function midiKey(d) {
+    const kind = d[0] & 0xf0, channel = d[0] & 0x0f, id = channel | d[1] << 4;
+    if (kind === 0xb0 && (d[1] === 120 || d[1] === 123)) {  // all sound off, all notes off: of this channel alone
+      for (const x of [...sounding.keys()]) if ((x & 0x0f) === channel) sounding.delete(x);
+    } else if (kind === 0x90 && d[2]) {
+      let n = d[1];
+      while (n < LOW) n += 12;
+      while (n >= LOW + keys.length) n -= 12;
+      sounding.set(id, n - LOW);
+    } else if (kind === 0x80 || kind === 0x90) {
+      sounding.delete(id);
+    } else {
+      return;
+    }
+    showMidiKeys();
   }
 
   // the computer keys, written on the keys they play
@@ -161,7 +173,7 @@ if (matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && 
     const access = await navigator.requestMIDIAccess({ sysex: true }).catch(() => null);
     const port = access && [...access.inputs.values()].find((x) => x.name === name);
     if (heard) heard.onmidimessage = null;
-    midiKey([0xb0, 123, 0]);
+    noMidiKeys();
     heard = port || null;
     if (port) port.onmidimessage = (e) => {
       if (e.data[0] >= 0xf8) return;                       // (a clock is no key)
